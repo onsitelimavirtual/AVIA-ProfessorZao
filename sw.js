@@ -1,5 +1,5 @@
 /* AVIA ProfessorZão — cache exclusivo do PWA. */
-const VERSION='avia-professorzao-pwa-v6.3-20261208-a';
+const VERSION='avia-professorzao-pwa-v6.3-20261208-b';
 const ROOT=self.registration.scope;
 const shell=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./knowledge-base.js','./adaptive-learning-v6.3.js'].map(path=>new URL(path,ROOT).href);
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(shell)).then(()=>self.skipWaiting()));});
