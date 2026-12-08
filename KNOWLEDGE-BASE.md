@@ -96,3 +96,23 @@ A terceira geração acrescenta uma camada de acompanhamento individual executad
 O diagnóstico usa questões de prática e respostas de referência já presentes na biblioteca. O estudante compara sua resposta com a referência e registra se compreendeu ou precisa revisar. Portanto, o domínio apresentado é uma estimativa baseada em autoavaliação, não uma nota objetiva nem uma correção semântica automática. A revisão espaçada é uma agenda de estudo, não uma garantia de retenção. O histórico é específico do navegador/dispositivo e pode ser perdido ao limpar os dados locais.
 
 A terceira geração é uma camada adaptativa local; ela não adiciona IA generativa, não verifica automaticamente a veracidade de respostas livres e não substitui avaliação docente.
+
+
+## Quarta geração — inteligência pedagógica assistida
+
+- **Avaliação assistida de respostas livres:** comparação lexical e numérica com resposta de referência; apresenta termos identificados e ausentes, estimativa percentual e confiança; permite revisão humana.
+- **Mapas de conhecimento:** agrupa tópicos por palavras-chave, mostrando conteúdos associados e domínio estimado.
+- **Trilhas individuais:** prioriza conteúdos ainda não avaliados ou com menor domínio estimado.
+- **Sincronização opcional:** integração com Supabase Auth e tabela individual protegida por Row Level Security. O SQL de implantação está em supabase-v4.sql.
+- **Modo offline:** avaliação, mapas e trilhas usam dados locais; sincronização requer rede, autenticação e configuração do Supabase.
+
+### Implantação da sincronização
+1. Habilite Supabase Auth e configure o provedor de login.
+2. Execute supabase-v4.sql no SQL Editor.
+3. Informe Project URL e chave pública publishable/anon no módulo.
+4. Autentique-se e execute a sincronização.
+
+Nunca use service_role no navegador. A política RLS limita cada linha ao auth.uid(). A sincronização envia o documento de progresso da conta autenticada. Exporte backup JSON antes de migrar ou sobrescrever histórico entre dispositivos.
+
+### Limites e responsabilidade pedagógica
+A avaliação é heurística lexical e numérica, não modelo semântico. Sinônimos e raciocínios equivalentes podem não ser reconhecidos. Não use a pontuação isoladamente para notas ou decisões escolares. A revisão humana é parte do processo. Os mapas são agrupamentos temáticos, não grafos de pré-requisitos curriculares validados. A trilha recomenda com base no histórico local, não substitui planejamento docente.
