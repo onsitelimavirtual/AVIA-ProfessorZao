@@ -2270,7 +2270,7 @@ function localTutorReply(input){
   if(/exercicio|questao|pratic|teste|pergunta/.test(n))return"Vamos praticar — "+lesson.title+": "+lesson.practice+" Tente responder antes de consultar o gabarito.";
   if(/resumo|resumir|sintese/.test(n))return"Resumo — "+lesson.title+": "+lesson.concept+" "+lesson.steps;
   if(/aplica|cotidiano|serve|utilidade/.test(n))return"Aplicação — "+lesson.title+": "+(findContent(lesson.title)?.apply||"Relacione o conceito a uma situação real e explique o raciocínio.");
-  if(/fonte|referencia|referência|aprofund/.test(n)){const ref=findContent(lesson.title)?.source;return ref?"Referência para aprofundamento — "+ref.label+": "+ref.url:"Não há uma referência específica cadastrada para este conteúdo; consulte materiais oficiais da área."}
+  if(/fontes? oficiais|qual fonte|quais fontes|referencia para|referências|referencias|aprofundamento|cite a fonte/.test(n)){const ref=findContent(lesson.title)?.source;return ref?"Referência para aprofundamento — "+ref.label+": "+ref.url:"Não há uma referência específica cadastrada para este conteúdo; consulte materiais oficiais da área."}
   if(/defin|o que e|explique|explica|fale sobre|conceito/.test(n))return lesson.title+": "+lesson.concept+" "+lesson.steps+" "+lesson.example+" Para conferir: "+lesson.practice;
   return lesson.title+": "+lesson.concept+" "+lesson.steps+" Exemplo: "+lesson.example;
  }
