@@ -77,3 +77,22 @@ Os cartões da biblioteca permitem expandir explicação, etapas, exemplo, exerc
 A expansão adiciona matemática, língua portuguesa, língua inglesa, biologia, física, química, história, geografia, filosofia, sociologia, computação, educação midiática e metodologia de aprendizagem. A indicação de etapa é uma sugestão pedagógica, não uma equivalência oficial de série ou habilidade curricular.
 
 A qualidade dos registros é desigual por natureza: conteúdos introdutórios podem ser mais concisos que unidades completas de livro didático. A biblioteca precisa de revisão editorial contínua, especialmente em tópicos científicos, históricos e de computação que dependem de atualização.
+
+
+## Terceira geração — aprendizagem adaptativa local
+
+A terceira geração acrescenta uma camada de acompanhamento individual executada no navegador:
+
+- Diagnóstico inicial por disciplina, usando questões existentes no acervo.
+- Prática adaptativa que prioriza conteúdos ainda não avaliados ou com domínio estimado inferior a 80%.
+- Revisão espaçada com intervalos progressivos de 1, 3, 7 e 14 dias, ajustados pela autoavaliação.
+- Indicadores de conteúdos estudados, questões registradas, domínio estimado e conteúdos consolidados.
+- Recomendações dos próximos conteúdos com menor domínio registrado.
+- Exportação do histórico em JSON e opção de reinicialização local com dupla confirmação.
+- Persistência no armazenamento local do navegador; não há sincronização entre dispositivos nem envio automático de dados para servidor.
+
+### Interpretação pedagógica e limites
+
+O diagnóstico usa questões de prática e respostas de referência já presentes na biblioteca. O estudante compara sua resposta com a referência e registra se compreendeu ou precisa revisar. Portanto, o domínio apresentado é uma estimativa baseada em autoavaliação, não uma nota objetiva nem uma correção semântica automática. A revisão espaçada é uma agenda de estudo, não uma garantia de retenção. O histórico é específico do navegador/dispositivo e pode ser perdido ao limpar os dados locais.
+
+A terceira geração é uma camada adaptativa local; ela não adiciona IA generativa, não verifica automaticamente a veracidade de respostas livres e não substitui avaliação docente.
