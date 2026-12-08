@@ -406,6 +406,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
   <nav class="nav" aria-label="Navegação">
     <button class="active" data-view="inicio">🏠 Início</button>
     <button data-view="tutor">🧠 ProfessorZão</button>
+    <button data-view="biblioteca">📚 Biblioteca</button>
     <button data-view="autonomia">⚡ Central Autônoma</button>
     <button data-view="individual">🤝 Acompanhamento</button>
     <button data-view="laboratorio">🧪 Laboratório AVIA</button>
@@ -565,6 +566,21 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
     </div>
     <div class="actions"><button class="btn primary" id="startStudy">Montar sessão 6.2</button><button class="btn soft" id="loadExample">Carregar exemplo</button></div>
   </div>
+</section>
+
+<section id="biblioteca" class="view">
+  <div class="topbar"><div><div class="kicker">Conhecimento estruturado</div><h2>Biblioteca de aprendizagem</h2><p>Conteúdos locais organizados por área, etapa, conceitos, exemplos e exercícios. Disponível mesmo sem conexão.</p></div><span class="pill" id="libraryCount">Carregando acervo…</span></div>
+  <div class="card library-controls">
+    <label for="librarySearch">Pesquisar assunto, conceito ou palavra-chave</label>
+    <input id="librarySearch" type="search" placeholder="Ex.: frações, energia, interpretação de texto…" autocomplete="off">
+    <div class="formgrid" style="margin-top:12px">
+      <div><label for="librarySubject">Área do conhecimento</label><select id="librarySubject"><option value="">Todas as áreas</option><option>Matemática</option><option>Ciências</option><option>Língua Portuguesa</option><option>Geografia</option><option>História</option><option>Física</option><option>Química</option></select></div>
+      <div><label for="libraryLevel">Etapa</label><select id="libraryLevel"><option value="">Todas as etapas</option><option>5º–7º ano</option><option>6º–9º ano</option><option>7º–9º ano</option><option>8º–9º ano</option><option>9º ano–Ensino Médio</option><option>Ensino Médio</option></select></div>
+    </div>
+    <div class="actions"><button class="btn soft" type="button" id="clearLibraryFilters">Limpar filtros</button><span class="micro" id="libraryResults" aria-live="polite"></span></div>
+  </div>
+  <div id="libraryGrid" class="library-grid" aria-live="polite"></div>
+  <div class="card" style="margin-top:16px"><h3>Referências e critérios editoriais</h3><p>O conteúdo local é uma síntese didática autoral. As referências abaixo apoiam alinhamento curricular e aprofundamento; não significam endosso institucional nem validação individual de cada frase.</p><div id="librarySources" class="library-sources"></div><p class="micro">A biblioteca não substitui livros didáticos, professores, currículo da rede ou orientação especializada. Dados sujeitos a atualização devem ser conferidos na fonte original.</p></div>
 </section>
 
 <section id="tutor" class="view">
@@ -1412,6 +1428,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="./knowledge-base.js"></script>
 <script>
 (()=>{
 "use strict";
@@ -2202,7 +2219,7 @@ function applyAccessibilityFromStorage(){document.body.classList.toggle('large-t
 
 function addBot(t){lastBot=t;let d=document.createElement("div");d.className="msg bot";d.innerHTML=`<span class="who">ProfessorZão</span>${safe(t)}`;$("#chat").appendChild(d);$("#chat").scrollTop=$("#chat").scrollHeight}
 function addUser(t){let d=document.createElement("div");d.className="msg user";d.innerHTML=`<span class="who">Você</span>${safe(t)}`;$("#chat").appendChild(d);$("#chat").scrollTop=$("#chat").scrollHeight}
-const localTutorLessons=[
+const localTutorLessons=[...(window.AVIA_LIBRARY||[]),
 {keys:["raiz quadrada","raizes quadradas","radiciacao"],title:"Raiz quadrada",concept:"A raiz quadrada de um número não negativo é o número que, multiplicado por ele mesmo, produz o valor inicial. Por exemplo, √25 = 5 porque 5 × 5 = 25.",steps:"Para calcular √N, procure um número que multiplicado por ele mesmo resulte em N. Se não houver resultado inteiro, localize entre quais quadrados perfeitos N está.",example:"√36 = 6, pois 6² = 36. Já √20 fica entre 4 e 5, porque 4² = 16 e 5² = 25; aproximadamente, √20 ≈ 4,47.",practice:"Tente calcular √49. Qual número vezes ele mesmo dá 49?",answer:"7, pois 7 × 7 = 49."},
 {keys:["potenciacao","potencia","expoente"],title:"Potenciação",concept:"Potenciação representa multiplicações repetidas de um mesmo fator. Em 3², a base é 3 e o expoente 2: 3 × 3 = 9.",steps:"Identifique a base e o expoente. Multiplique a base por ela mesma tantas vezes quanto indica o expoente.",example:"2³ = 2 × 2 × 2 = 8. O expoente 3 indica três fatores iguais a 2.",practice:"Quanto é 4²?",answer:"16, porque 4 × 4 = 16."},
 {keys:["porcentagem","percentual","por cento"],title:"Porcentagem",concept:"Porcentagem significa uma parte de cada 100. Assim, 25% corresponde a 25/100, ou 0,25.",steps:"Transforme a porcentagem em fração sobre 100 ou em número decimal; depois multiplique pelo valor total.",example:"20% de 150 = 0,20 × 150 = 30.",practice:"Quanto é 10% de 80?",answer:"8, porque 0,10 × 80 = 8."},
@@ -2271,6 +2288,49 @@ function runLocalTutorQA(){
  return {passed,total:tests.length,details:out};
 }
 $("#runTutorQA").onclick=runLocalTutorQA;
+
+function libraryEscape(value){
+ return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function renderLibrary(){
+ const items=window.AVIA_LIBRARY||[],q=norm($("#librarySearch")?.value||"");
+ const subject=$("#librarySubject")?.value||"",level=$("#libraryLevel")?.value||"";
+ const filtered=items.filter(x=>{
+  const hay=norm([x.title,x.subject,x.level,x.concept,x.steps,x.example,...(x.keys||[])].join(" "));
+  const matchText=!q||hay.includes(q),matchSubject=!subject||x.subject===subject,matchLevel=!level||x.level===level;
+  return matchText&&matchSubject&&matchLevel;
+ });
+ const grid=$("#libraryGrid");if(!grid)return;
+ $("#libraryCount").textContent=items.length+" conteúdos locais";
+ $("#libraryResults").textContent=filtered.length+" resultado(s)";
+ grid.innerHTML=filtered.length?filtered.map(x=>`<article class="library-card">
+  <div class="library-meta"><span class="library-tag">${libraryEscape(x.subject)}</span><span class="library-tag">${libraryEscape(x.level)}</span></div>
+  <h3>${libraryEscape(x.title)}</h3><p>${libraryEscape(x.concept)}</p>
+  <div class="micro">Exemplo: ${libraryEscape(x.example)}</div>
+  <div class="library-spacer"></div>
+  <button class="btn primary" type="button" data-library-id="${libraryEscape(x.id)}">Estudar este conteúdo</button>
+ </article>`).join(""):'<div class="library-empty">Nenhum conteúdo corresponde aos filtros. Tente outra palavra ou limpe os filtros.</div>';
+ grid.querySelectorAll("[data-library-id]").forEach(button=>button.addEventListener("click",()=>{
+  const item=items.find(x=>x.id===button.dataset.libraryId);if(!item)return;
+  $("#topic").value=item.title;
+  const subjectMap={"Língua Portuguesa":"Português"};
+  const wanted=subjectMap[item.subject]||item.subject;
+  if([...$("#subject").options].some(o=>o.value===wanted))$("#subject").value=wanted;
+  const level=item.level.includes("Ensino Médio")?"Ensino Médio":"Ensino Fundamental - anos finais";
+  $("#schoolLevel").value=level;
+  createSession();
+ }));
+ const sources=$("#librarySources");
+ if(sources)sources.innerHTML=(window.AVIA_LIBRARY_SOURCES||[]).map(s=>`<div class="library-source"><a href="${libraryEscape(s.url)}" target="_blank" rel="noopener noreferrer">${libraryEscape(s.label)}</a><p>${libraryEscape(s.description)}</p></div>`).join("");
+}
+$("#librarySearch").addEventListener("input",renderLibrary);
+$("#librarySubject").addEventListener("change",renderLibrary);
+$("#libraryLevel").addEventListener("change",renderLibrary);
+$("#clearLibraryFilters").addEventListener("click",()=>{
+ $("#librarySearch").value="";$("#librarySubject").value="";$("#libraryLevel").value="";renderLibrary();$("#librarySearch").focus();
+});
+renderLibrary();
+
 
 $("#sendChat").onclick=()=>{let i=$("#chatInput"),t=i.value.trim();if(!t)return;addUser(t);i.value="";setTimeout(()=>addBot(reply(t)),100)};
 $("#chatInput").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#sendChat").click()}};
@@ -2686,6 +2746,27 @@ body.avia-help-scroll-lock{overscroll-behavior:none!important}
   #inicio .hero .kicker,#autonomia .autonomy-hero .kicker{background:#001a36!important;color:#fff!important}
   #inicio .hero p,#autonomia .autonomy-hero p{color:#fff!important}
 }
+</style>
+
+
+<style id="avia-local-library">
+.library-controls{margin-bottom:16px}
+.library-controls input,.library-controls select{width:100%;min-width:0}
+.library-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;align-items:stretch}
+.library-card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:18px;border:1px solid #d8e2ef;border-radius:16px;background:#fff;box-shadow:0 5px 18px rgba(13,42,75,.06)}
+.library-card h3{margin:0;color:#122b49;font-size:1.08rem;line-height:1.35}
+.library-card p{margin:0;color:#42536a;line-height:1.55}
+.library-card .library-meta{display:flex;flex-wrap:wrap;gap:6px}
+.library-tag{display:inline-flex;padding:5px 9px;border-radius:999px;background:#eaf3ff;color:#164a80;font-size:.78rem;font-weight:750}
+.library-card .library-spacer{flex:1}
+.library-card button{width:100%;min-height:44px}
+.library-sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.library-source{padding:12px;border:1px solid #d8e2ef;border-radius:12px;background:#f8fbff}
+.library-source a{font-weight:800;color:#0759ad;text-decoration:underline}
+.library-source p{margin:6px 0 0;color:#53647a;font-size:.9rem}
+.library-empty{padding:22px;text-align:center;color:#52647a;border:1px dashed #b7c7d9;border-radius:14px;background:#f7faff}
+@media(max-width:600px){#biblioteca .topbar{align-items:flex-start;gap:8px;flex-wrap:wrap}.library-card{padding:15px}.library-grid{grid-template-columns:1fr}.library-controls .formgrid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.library-card{scroll-behavior:auto;transition:none}}
 </style>
 
 </body></html>
