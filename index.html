@@ -1482,7 +1482,7 @@ const kb={
 
 function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim()}
 function findContent(topic){
- const n=norm(topic),tokens=n.split(/[^a-z0-9]+/).filter(t=>t.length>1&&!["explique","sobre","quero","saber","fale","para","com","uma","como","funciona","tema","assunto","nao","cadastrado","cadastrada","novo","nova","conteudo","local"].includes(t));
+ const n=norm(topic),tokens=n.split(/[^a-z0-9]+/).filter(t=>t.length>1&&!["explique","sobre","quero","saber","fale","para","com","uma","um","uns","como","funciona","tema","assunto","nao","cadastrado","cadastrada","novo","nova","conteudo","local"].includes(t));
  if(!n||!tokens.length)return null;
  const score=(item)=>{
   const title=norm(item.title||""),subject=norm(item.subject||""),keys=(item.keys||[]).map(norm),hay=norm([item.id,item.title,item.subject,item.level,item.concept,item.steps,item.example,...(item.keys||[])].join(" "));
@@ -1504,7 +1504,7 @@ function findContent(topic){
  const legacy=Object.keys(kb).map(k=>({id:k,title:k,keys:[k],concept:kb[k].concept,steps:kb[k].how,example:kb[k].example,subject:""}));
  const candidates=[...localTutorLessons,...legacy].map(item=>({item,score:score(item)})).sort((a,b)=>b.score-a.score);
  const best=candidates[0];
- if(!best||best.score<18)return null;
+ if(!best||best.score<30)return null;
  if(best.item.qs)return best.item;
  const lesson=best.item;
  const source=lesson.sourceUrl?{label:lesson.source,url:lesson.sourceUrl}:null;
@@ -2264,6 +2264,10 @@ function localTutorReply(input){
  if(/^(obrigad[oa]|valeu|agradeco)/.test(n))return"Por nada! Aprender é construir passo a passo. Quer praticar com uma questão curta?";
  const sqrt=n.match(/(?:raiz quadrada de\s*|sqrt\s*\(?|√\s*)(\d+(?:[.,]\d+)?)/);
  if(sqrt){const v=Number(sqrt[1].replace(",","."));if(v>=0){const r=Math.sqrt(v),lo=Math.floor(r);if(Math.abs(r-Math.round(r))<1e-10)return"√"+v+" = "+Math.round(r)+", porque "+Math.round(r)+" × "+Math.round(r)+" = "+v+". Esse é o resultado exato.";return"√"+v+" ≈ "+Number(r.toFixed(4))+". Para estimar: "+lo+"² = "+lo**2+" e "+(lo+1)+"² = "+(lo+1)**2+". Portanto, a raiz está entre "+lo+" e "+(lo+1)+". A raiz quadrada é o número não negativo que, multiplicado por si mesmo, resulta no valor inicial."}return"Nos números reais, não existe raiz quadrada de um número negativo. Podemos estudar números complexos se esse for seu objetivo."}
+ const percent=n.match(/(\\d+(?:[.,]\\d+)?)\\s*%\\s*(?:de|do|da)\\s*(\\d+(?:[.,]\\d+)?)/);
+ if(percent){const p=Number(percent[1].replace(",",".")),v=Number(percent[2].replace(",",".")),r=p/100*v;return p+"% de "+v+" = "+p+"/100 × "+v+" = "+Number(r.toFixed(6))+". Transforme a porcentagem em fração sobre 100 e multiplique pelo valor."}
+ const arithmetic=n.match(/(?:quanto e|calcule|resolva)?\\s*(-?\\d+(?:[.,]\\d+)?)\\s*([+*/x×-])\\s*(-?\\d+(?:[.,]\\d+)?)/);
+ if(arithmetic){const a=Number(arithmetic[1].replace(",",".")),b=Number(arithmetic[3].replace(",",".")),op=arithmetic[2];let r;if(op==="+")r=a+b;else if(op==="-")r=a-b;else if(op==="/"||op==="÷"){if(b===0)return"Não é possível dividir por zero.";r=a/b}else r=a*b;return a+" "+op+" "+b+" = "+Number(r.toFixed(8))+". Confira a operação e os sinais antes de registrar o resultado."}
  const found=findContent(input); const lesson=(found?.id?localTutorLessons.find(x=>x.id===found.id):null)||localTutorLessons.find(x=>x.keys.some(key=>n.includes(norm(key))));
  if(lesson){
   if(/exemplo|mostra|demonstr/.test(n))return"Exemplo — "+lesson.title+": "+lesson.example;
