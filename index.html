@@ -2555,4 +2555,60 @@ body.avia-help-scroll-lock{overscroll-behavior:none!important}
 
 
 
+
+<!-- AVIA: reforço de contraste na página inicial e na Central Autônoma -->
+<style id="avia-contrast-home-central">
+/* O seletor mais específico impede .card de substituir o fundo do hero. */
+#inicio .hero{
+  background:linear-gradient(125deg,#082b55 0%,#0759ad 58%,#43258f 100%)!important;
+  color:#fff!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+}
+#inicio .hero:after{background:rgba(255,190,55,.12)!important}
+#inicio .hero .kicker{
+  color:#ffffff!important;
+  background:rgba(3,24,51,.42)!important;
+  display:inline-block!important;
+  padding:7px 10px!important;
+  border-radius:8px!important;
+  text-shadow:none!important;
+  font-weight:950!important;
+  letter-spacing:.055em!important;
+  line-height:1.45!important;
+}
+#inicio .hero h2{
+  color:#fff!important;
+  text-shadow:0 2px 5px rgba(0,0,0,.55)!important;
+}
+#inicio .hero p{
+  color:#f5f8ff!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.28)!important;
+  font-weight:500!important;
+}
+#autonomia .autonomy-hero{
+  background:linear-gradient(125deg,#071d36 0%,#084f91 58%,#40247f 100%)!important;
+  color:#fff!important;
+}
+#autonomia .autonomy-hero .kicker{
+  color:#d9fbff!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.4)!important;
+  font-weight:950!important;
+}
+#autonomia .autonomy-hero h2{
+  color:#fff!important;
+  text-shadow:0 2px 4px rgba(0,0,0,.35)!important;
+}
+#autonomia .autonomy-hero p{
+  color:#f4f7ff!important;
+  opacity:1!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.25)!important;
+  font-weight:500!important;
+  line-height:1.65!important;
+}
+@media(prefers-contrast:more){
+  #inicio .hero .kicker,#autonomia .autonomy-hero .kicker{background:#001a36!important;color:#fff!important}
+  #inicio .hero p,#autonomia .autonomy-hero p{color:#fff!important}
+}
+</style>
+
 </body></html>
