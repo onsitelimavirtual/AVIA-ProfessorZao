@@ -1,0 +1,15 @@
+-- AVIA ProfessorZão v4 — execute no SQL Editor do Supabase.
+create table if not exists public.avia_learning_progress (
+ user_id uuid primary key references auth.users(id) on delete cascade,
+ progress jsonb not null default '{"records":{}}'::jsonb,
+ updated_at timestamptz not null default now()
+);
+alter table public.avia_learning_progress enable row level security;
+revoke all on public.avia_learning_progress from anon;
+grant select, insert, update on public.avia_learning_progress to authenticated;
+drop policy if exists "read own AVIA progress" on public.avia_learning_progress;
+create policy "read own AVIA progress" on public.avia_learning_progress for select to authenticated using (auth.uid()=user_id);
+drop policy if exists "insert own AVIA progress" on public.avia_learning_progress;
+create policy "insert own AVIA progress" on public.avia_learning_progress for insert to authenticated with check (auth.uid()=user_id);
+drop policy if exists "update own AVIA progress" on public.avia_learning_progress;
+create policy "update own AVIA progress" on public.avia_learning_progress for update to authenticated using (auth.uid()=user_id) with check (auth.uid()=user_id);
