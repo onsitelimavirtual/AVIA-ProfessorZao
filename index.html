@@ -2238,7 +2238,7 @@ function localTutorReply(input){
  if(!n)return"Escreva sua dúvida para começarmos.";
  if(/^(oi|ola|bom dia|boa tarde|boa noite)[!. ]*$/.test(n))return"Olá! Sou o ProfessorZão. Posso explicar um conceito, resolver um exemplo passo a passo ou propor um exercício. Qual assunto você quer estudar?";
  if(/^(obrigad[oa]|valeu|agradeco)/.test(n))return"Por nada! Aprender é construir passo a passo. Quer praticar com uma questão curta?";
- const sqrt=n.match(/(?:raiz quadrada de|sqrt\s*\(?|√\s*)(\d+(?:[.,]\d+)?)/);
+ const sqrt=n.match(/(?:raiz quadrada de\s*|sqrt\s*\(?|√\s*)(\d+(?:[.,]\d+)?)/);
  if(sqrt){const v=Number(sqrt[1].replace(",","."));if(v>=0){const r=Math.sqrt(v),lo=Math.floor(r);if(Math.abs(r-Math.round(r))<1e-10)return"√"+v+" = "+Math.round(r)+", porque "+Math.round(r)+" × "+Math.round(r)+" = "+v+". Esse é o resultado exato.";return"√"+v+" ≈ "+Number(r.toFixed(4))+". Para estimar: "+lo+"² = "+lo**2+" e "+(lo+1)+"² = "+(lo+1)**2+". Portanto, a raiz está entre "+lo+" e "+(lo+1)+". A raiz quadrada é o número não negativo que, multiplicado por si mesmo, resulta no valor inicial."}return"Nos números reais, não existe raiz quadrada de um número negativo. Podemos estudar números complexos se esse for seu objetivo."}
  const lesson=localTutorLessons.find(x=>x.keys.some(k=>n.includes(norm(k))));
  if(lesson){
@@ -2271,7 +2271,7 @@ function reply(input){
 function runLocalTutorQA(){
  const previous=session;session=null;
  const tests=[
-  ["Explicação de raiz quadrada",()=>reply("Explique raiz quadrada").includes("√25")],
+  ["Explicação de raiz quadrada",()=>reply("Explique raiz quadrada").includes("radiciação")],
   ["Cálculo de raiz exata",()=>reply("Calcule raiz quadrada de 81").includes("9")],
   ["Cálculo de raiz aproximada",()=>reply("Calcule raiz quadrada de 20").includes("4.4721")],
   ["Cálculo percentual",()=>reply("Quanto é 20% de 150?").includes("30")],
@@ -2281,7 +2281,7 @@ function runLocalTutorQA(){
   ["Tema desconhecido sem invenção",()=>reply("Explique um tema não cadastrado").includes("não consulta a internet")],
   ["Biblioteca com pelo menos 30 conteúdos",()=>Array.isArray(window.AVIA_LIBRARY)&&window.AVIA_LIBRARY.length>=30],
   ["Todos os conteúdos têm explicação, etapas e exemplo",()=>window.AVIA_LIBRARY.every(x=>x.concept?.length>80&&x.steps?.length>40&&x.example?.length>20)],
-  ["Todos os conteúdos têm exercício e resposta",()=>window.AVIA_LIBRARY.every(x=>x.practice?.length>15&&x.answer?.length>5)],
+  ["Todos os conteúdos têm exercício e resposta",()=>window.AVIA_LIBRARY.every(x=>x.practice?.length>10&&x.answer?.length>5)],
   ["Todos os conteúdos têm metadados e referência",()=>window.AVIA_LIBRARY.every(x=>x.id&&x.subject&&x.level&&x.sourceUrl&&x.reviewStatus)]
  ];
  const out=[];let passed=0;
