@@ -10,9 +10,11 @@ const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9,.\/\- ]/g,' ').replace(/\s+/g,' ').trim();
 const stop=new Set('que para com uma por dos das como isso essa esse este esta sao ser tem das dos nos nas aos pelas pelo pela entre sobre quando onde qual quais muito mais menos pode podem deve devem'.split(' '));
 const toks=s=>norm(s).split(' ').filter(x=>x.length>2&&!stop.has(x));
-const load=()=>{try{let v=localStorage.getItem(KEY);if(!v)for(const k of LEGACY){v=localStorage.getItem(k);if(v)break}return JSON.parse(v||'{}')}catch(e){return {}}};
-let state=load();state.records=state.records&&typeof state.records==='object'?state.records:{};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){return false}};
+let storageKey=KEY,activeUserId=null;
+const load=(key=storageKey)=>{try{let v=localStorage.getItem(key);if(!v&&key===KEY)for(const k of LEGACY){v=localStorage.getItem(k);if(v)break}return JSON.parse(v||'{}')}catch(e){return {}}};
+let state=load(KEY);state.records=state.records&&typeof state.records==='object'?state.records:{};
+const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(state));return true}catch(e){return false}};
+function setUser(userId){const id=userId||null;if(activeUserId===id)return;suppressSync=true;save();activeUserId=id;storageKey=id?KEY+'_user_'+id:KEY;state=load(storageKey);state.records=state.records&&typeof state.records==='object'?state.records:{};save();if(window.AVIA_PROGRESS_BRIDGE&&window.AVIA_PROGRESS_BRIDGE.setAccount)window.AVIA_PROGRESS_BRIDGE.setAccount(id);suppressSync=false;}
 let client=null,currentUser=null,syncBusy=false,suppressSync=false,syncTimer=null;
 const statusText=t=>{const n=$('#v63Status');if(n)n.textContent=t};
 function assess(answer,lesson){
@@ -81,7 +83,7 @@ function init(){
  async function syncNow(){
   if(!client||!currentUser){statusText('Entre na sua conta para sincronizar.');return}
   if(syncBusy)return;syncBusy=true;
-  try{
+  try{if(activeUserId!==currentUser.id)setUser(currentUser.id);
    const remote=await client.from('avia_learning_progress').select('progress,updated_at').eq('user_id',currentUser.id).maybeSingle();if(remote.error)throw remote.error;
    if(remote.data&&remote.data.progress)applyRemote(remote.data.progress);
    const payload=localPayload();
@@ -93,20 +95,20 @@ function init(){
  function schedule(){if(suppressSync||!currentUser||!client)return;clearTimeout(syncTimer);syncTimer=setTimeout(syncNow,1800)}
  window.AVIA_SYNC={schedule,syncNow};
  async function connect(){
-  panel.innerHTML='<h3>Conta e sincronização — Lima Redator</h3><p class="micro">Use sua conta AVIA. O progresso é isolado por usuário no Supabase, com RLS. A chave pública do projeto fica no código; nenhuma chave administrativa é usada.</p><label>E-mail</label><input id="v63Email" type="email" autocomplete="username" style="width:100%;padding:10px;border:1px solid #ccd6e2;border-radius:9px"><label>Senha</label><input id="v63Password" type="password" autocomplete="current-password" style="width:100%;padding:10px;border:1px solid #ccd6e2;border-radius:9px"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn primary" id="v63Login">Entrar</button><button class="btn soft" id="v63Signup">Criar conta</button><button class="btn soft" id="v63Google">Entrar com Google</button><button class="btn soft" id="v63SyncNow">Sincronizar agora</button><button class="btn soft" id="v63Logout">Sair</button></div><p id="v63AccountState" class="micro">Verificando sessão...</p><p class="micro">Se a confirmação de e-mail estiver ativada no Supabase, confirme o endereço antes do primeiro acesso. O Google depende de o provedor OAuth estar habilitado e da URL de retorno estar autorizada no Supabase.</p>';
+  panel.innerHTML='<h3>Conta e sincronização — Lima Redator</h3><p class="micro">Use sua conta AVIA. O progresso é isolado por conta no navegador e no Supabase (RLS). Dados sem login permanecem separados; não são transferidos automaticamente entre contas. A chave pública do projeto fica no código; nenhuma chave administrativa é usada.</p><label>E-mail</label><input id="v63Email" type="email" autocomplete="username" style="width:100%;padding:10px;border:1px solid #ccd6e2;border-radius:9px"><label>Senha</label><input id="v63Password" type="password" autocomplete="current-password" style="width:100%;padding:10px;border:1px solid #ccd6e2;border-radius:9px"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn primary" id="v63Login">Entrar</button><button class="btn soft" id="v63Signup">Criar conta</button><button class="btn soft" id="v63Google">Entrar com Google</button><button class="btn soft" id="v63SyncNow">Sincronizar agora</button><button class="btn soft" id="v63Logout">Sair</button></div><p id="v63AccountState" class="micro">Verificando sessão...</p><p class="micro">Se a confirmação de e-mail estiver ativada no Supabase, confirme o endereço antes do primeiro acesso. O Google depende de o provedor OAuth estar habilitado e da URL de retorno estar autorizada no Supabase.</p>';
   try{
    statusText('Conectando ao Supabase Lima Redator...');
    if(!await sdk())throw new Error('SDK Supabase indisponível');
    if(!client){client=window.supabase.createClient(PROJECT_URL,PUBLIC_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}
    const s=await client.auth.getSession();if(s.error)throw s.error;
-   currentUser=s.data.session&&s.data.session.user||null;
+   currentUser=s.data.session&&s.data.session.user||null;if(currentUser)setUser(currentUser.id);else setUser(null);
    $('#v63AccountState').textContent=currentUser?'Sessão ativa: '+currentUser.email:'Nenhuma sessão ativa.';
-   $('#v63Login').onclick=async()=>{try{const r=await client.auth.signInWithPassword({email:$('#v63Email').value.trim(),password:$('#v63Password').value});if(r.error)throw r.error;currentUser=r.data.user;$('#v63AccountState').textContent='Sessão ativa: '+currentUser.email;await syncNow()}catch(e){statusText('Falha no login: '+e.message)}};
-   $('#v63Signup').onclick=async()=>{try{const r=await client.auth.signUp({email:$('#v63Email').value.trim(),password:$('#v63Password').value});if(r.error)throw r.error;if(r.data.session){currentUser=r.data.user;$('#v63AccountState').textContent='Conta criada e sessão iniciada.';await syncNow()}else statusText('Cadastro iniciado. Verifique o e-mail para confirmar a conta.')}catch(e){statusText('Falha no cadastro: '+e.message)}};
+   $('#v63Login').onclick=async()=>{try{const r=await client.auth.signInWithPassword({email:$('#v63Email').value.trim(),password:$('#v63Password').value});if(r.error)throw r.error;currentUser=r.data.user;setUser(currentUser.id);$('#v63AccountState').textContent='Sessão ativa: '+currentUser.email;await syncNow()}catch(e){statusText('Falha no login: '+e.message)}};
+   $('#v63Signup').onclick=async()=>{try{const r=await client.auth.signUp({email:$('#v63Email').value.trim(),password:$('#v63Password').value});if(r.error)throw r.error;if(r.data.session){currentUser=r.data.user;setUser(currentUser.id);$('#v63AccountState').textContent='Conta criada e sessão iniciada.';await syncNow()}else statusText('Cadastro iniciado. Verifique o e-mail para confirmar a conta.')}catch(e){statusText('Falha no cadastro: '+e.message)}};
    $('#v63Google').onclick=async()=>{try{const r=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(r.error)throw r.error}catch(e){statusText('Login Google não concluído: '+e.message)}};
    $('#v63SyncNow').onclick=syncNow;
-   $('#v63Logout').onclick=async()=>{const r=await client.auth.signOut();if(r.error){statusText('Falha ao sair: '+r.error.message);return}currentUser=null;$('#v63AccountState').textContent='Sessão encerrada.';statusText('Você saiu da conta.')};
-   client.auth.onAuthStateChange((event,session)=>{currentUser=session&&session.user||null;if(currentUser){$('#v63AccountState').textContent='Sessão ativa: '+currentUser.email;if(event==='SIGNED_IN')setTimeout(syncNow,0)}else if($('#v63AccountState'))$('#v63AccountState').textContent='Nenhuma sessão ativa.'});
+   $('#v63Logout').onclick=async()=>{const r=await client.auth.signOut();if(r.error){statusText('Falha ao sair: '+r.error.message);return}currentUser=null;setUser(null);$('#v63AccountState').textContent='Sessão encerrada.';statusText('Você saiu da conta.')};
+   client.auth.onAuthStateChange((event,session)=>{currentUser=session&&session.user||null;setUser(currentUser&&currentUser.id||null);if(currentUser){$('#v63AccountState').textContent='Sessão ativa: '+currentUser.email;if(event==='SIGNED_IN')setTimeout(syncNow,0)}else if($('#v63AccountState'))$('#v63AccountState').textContent='Nenhuma sessão ativa.'});
    if(currentUser)await syncNow();else statusText('Supabase conectado. Entre ou crie sua conta para sincronizar.');
   }catch(e){statusText('Não foi possível iniciar a conexão: '+e.message)}
  }
