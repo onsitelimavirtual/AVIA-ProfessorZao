@@ -2291,7 +2291,34 @@ $("#resumeBtn").onclick=()=>{if(lastView&&document.getElementById(lastView))go(l
 $("#freshStartBtn").onclick=()=>{go("inicio");setTimeout(()=>$("#topic")&&$("#topic").focus(),250)};
 $("#smartHelpBtn").onclick=()=>{$("#helpSheet").classList.add("open");$("#helpSheet").setAttribute("aria-hidden","false")};
 $("#closeHelp").onclick=()=>{$("#helpSheet").classList.remove("open");$("#helpSheet").setAttribute("aria-hidden","true")};
-$$('[data-help]').forEach(b=>b.onclick=()=>{const k=b.dataset.help;if(k==='read'){const text=session?`${session.content.concept} ${session.content.example}`:'Escolha um assunto para começar.';speakChild(text);$("#helpAnswer").textContent='Estou lendo a explicação.'}else $("#helpAnswer").textContent=helpContent(k)});
+$$('[data-help]').forEach(b=>b.onclick=()=>{
+ const k=b.dataset.help;
+ if(k==='read'){
+   const text=session?`${session.content.concept} Exemplo: ${session.content.example}`:'Escolha um assunto para começar.';
+   speakChild(text);$("#helpAnswer").textContent='Estou lendo a explicação.';return;
+ }
+ const closeHelpPanel=()=>{$("#helpSheet").classList.remove("open");$("#helpSheet").setAttribute("aria-hidden","true");$("#closeHelp").click()};
+ if(!session){
+   closeHelpPanel();go("inicio");setTimeout(()=>$("#topic")&&$("#topic").focus(),350);toast("Primeiro, escolha um assunto na tela Início.");return;
+ }
+ if(k==='simpler'){
+   const concept=session.content.concept||"Vamos começar pela ideia principal.";
+   const simple=concept.split(/[.!?]/)[0].trim();
+   addBot("Vamos explicar de um jeito mais simples: "+(simple||concept)+". Uma ideia por vez. Agora, tente dizer essa ideia com suas próprias palavras.");
+   closeHelpPanel();go("tutor");return;
+ }
+ if(k==='example'){
+   const example=session.content.example||"Pense em uma situação do seu dia a dia em que esse assunto aparece.";
+   addBot("Veja um exemplo concreto sobre "+session.topic+": "+example+" Depois, tente criar um exemplo parecido.");
+   closeHelpPanel();go("tutor");return;
+ }
+ if(k==='step'){
+   const d=decideNext(),target=d&&document.getElementById(d.target);
+   closeHelpPanel();
+   if(target){go(d.target);toast("Próximo passo: "+d.title+".")}
+   else{addBot("Primeiro passo: leia a ideia principal do tema e explique-a com suas palavras.");go("tutor")}
+ }
+});
 $("#toggleLargeText").onclick=()=>{document.body.classList.toggle('large-text');localStorage.setItem('avia62.largeText',document.body.classList.contains('large-text')?'1':'0')};
 $("#toggleReadingSpace").onclick=()=>{document.body.classList.toggle('reading-space');localStorage.setItem('avia62.readingSpace',document.body.classList.contains('reading-space')?'1':'0')};
 $("#toggleMotion").onclick=()=>{document.body.classList.toggle('reduce-motion');localStorage.setItem('avia62.reduceMotion',document.body.classList.contains('reduce-motion')?'1':'0')};
