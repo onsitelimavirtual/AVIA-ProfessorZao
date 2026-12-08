@@ -1482,7 +1482,7 @@ const kb={
 
 function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim()}
 function findContent(topic){
- const n=norm(topic),tokens=n.split(/[^a-z0-9]+/).filter(t=>t.length>1&&!["explique","sobre","quero","saber","fale","para","com","uma","como","funciona","tema","assunto"].includes(t));
+ const n=norm(topic),tokens=n.split(/[^a-z0-9]+/).filter(t=>t.length>1&&!["explique","sobre","quero","saber","fale","para","com","uma","como","funciona","tema","assunto","nao","cadastrado","cadastrada","novo","nova","conteudo","local"].includes(t));
  if(!n||!tokens.length)return null;
  const score=(item)=>{
   const title=norm(item.title||""),subject=norm(item.subject||""),keys=(item.keys||[]).map(norm),hay=norm([item.id,item.title,item.subject,item.level,item.concept,item.steps,item.example,...(item.keys||[])].join(" "));
@@ -1496,6 +1496,7 @@ function findContent(topic){
    else if(hay.includes(t))s+=3;
   }
   if(subject&&tokens.includes(subject))s+=8;
+  if(item.subject)s+=12;
   const coverage=tokens.filter(t=>hay.includes(t)).length/Math.max(1,tokens.length);
   s+=coverage*20;
   return s;
@@ -2263,7 +2264,7 @@ function localTutorReply(input){
  if(/^(obrigad[oa]|valeu|agradeco)/.test(n))return"Por nada! Aprender é construir passo a passo. Quer praticar com uma questão curta?";
  const sqrt=n.match(/(?:raiz quadrada de\s*|sqrt\s*\(?|√\s*)(\d+(?:[.,]\d+)?)/);
  if(sqrt){const v=Number(sqrt[1].replace(",","."));if(v>=0){const r=Math.sqrt(v),lo=Math.floor(r);if(Math.abs(r-Math.round(r))<1e-10)return"√"+v+" = "+Math.round(r)+", porque "+Math.round(r)+" × "+Math.round(r)+" = "+v+". Esse é o resultado exato.";return"√"+v+" ≈ "+Number(r.toFixed(4))+". Para estimar: "+lo+"² = "+lo**2+" e "+(lo+1)+"² = "+(lo+1)**2+". Portanto, a raiz está entre "+lo+" e "+(lo+1)+". A raiz quadrada é o número não negativo que, multiplicado por si mesmo, resulta no valor inicial."}return"Nos números reais, não existe raiz quadrada de um número negativo. Podemos estudar números complexos se esse for seu objetivo."}
- const found=findContent(input); const lesson=found?.id?localTutorLessons.find(x=>x.id===found.id):null;
+ const found=findContent(input); const lesson=(found?.id?localTutorLessons.find(x=>x.id===found.id):null)||localTutorLessons.find(x=>x.keys.some(key=>n.includes(norm(key))));
  if(lesson){
   if(/exemplo|mostra|demonstr/.test(n))return"Exemplo — "+lesson.title+": "+lesson.example;
   if(/passo|resolver|como fazer|procedimento/.test(n))return"Como fazer — "+lesson.title+": "+lesson.steps+" "+lesson.example;
