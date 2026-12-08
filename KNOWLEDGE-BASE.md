@@ -110,7 +110,8 @@ A terceira geração é uma camada adaptativa local; ela não adiciona IA genera
 1. Habilite Supabase Auth e configure o provedor de login.
 2. Execute supabase-v4.sql no SQL Editor.
 3. Informe Project URL e chave pública publishable/anon no módulo.
-4. Autentique-se e execute a sincronização.
+4. Informe e-mail e senha de uma conta Supabase Auth, autentique-se e execute a sincronização.
+5. A rotina mescla o histórico local e remoto por identificador de conteúdo e envia o resultado consolidado. Faça backup JSON antes da primeira sincronização.
 
 Nunca use service_role no navegador. A política RLS limita cada linha ao auth.uid(). A sincronização envia o documento de progresso da conta autenticada. Exporte backup JSON antes de migrar ou sobrescrever histórico entre dispositivos.
 
