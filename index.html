@@ -558,7 +558,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
     <h3>Nova sessão de aprendizagem</h3>
     <div class="formgrid">
       <div><label>Etapa</label><select id="schoolLevel"><option>Ensino Fundamental - anos iniciais</option><option selected>Ensino Fundamental - anos finais</option><option>Ensino Médio</option><option>Revisão geral</option></select></div>
-      <div><label>Componente</label><select id="subject"><option>Matemática</option><option>Português</option><option>Ciências</option><option>História</option><option>Geografia</option><option>Física</option><option>Química</option><option>Biologia</option><option>Filosofia</option><option>Sociologia</option><option>Outro</option></select></div>
+      <div><label>Componente</label><select id="subject"><option>Matemática</option><option>Português</option><option>Ciências</option><option>História</option><option>Geografia</option><option>Física</option><option>Química</option><option>Biologia</option><option>Língua Inglesa</option><option>Filosofia</option><option>Sociologia</option><option>Computação</option><option>Aprendizagem</option><option>Outro</option></select></div>
       <div><label>Assunto</label><input id="topic" placeholder="Ex.: frações, fotossíntese, relevo brasileiro"></div>
       <div><label>Objetivo</label><select id="goal"><option>Entender do zero</option><option>Revisar para prova</option><option>Praticar exercícios</option><option>Aplicar no dia a dia</option></select></div>
       <div><label>Nível</label><select id="difficulty"><option>Leve</option><option selected>Equilibrado</option><option>Desafiador</option></select></div>
@@ -574,7 +574,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
     <label for="librarySearch">Pesquisar assunto, conceito ou palavra-chave</label>
     <input id="librarySearch" type="search" placeholder="Ex.: frações, energia, interpretação de texto…" autocomplete="off">
     <div class="formgrid" style="margin-top:12px">
-      <div><label for="librarySubject">Área do conhecimento</label><select id="librarySubject"><option value="">Todas as áreas</option><option>Matemática</option><option>Ciências</option><option>Língua Portuguesa</option><option>Geografia</option><option>História</option><option>Física</option><option>Química</option></select></div>
+      <div><label for="librarySubject">Área do conhecimento</label><select id="librarySubject"><option value="">Todas as áreas</option><option>Matemática</option><option>Ciências</option><option>Língua Portuguesa</option><option>Geografia</option><option>História</option><option>Física</option><option>Química</option><option>Língua Inglesa</option><option>Biologia</option><option>Filosofia</option><option>Sociologia</option><option>Computação</option><option>Aprendizagem</option></select></div>
       <div><label for="libraryLevel">Etapa</label><select id="libraryLevel"><option value="">Todas as etapas</option><option>5º–7º ano</option><option>6º–9º ano</option><option>7º–9º ano</option><option>8º–9º ano</option><option>9º ano–Ensino Médio</option><option>Ensino Médio</option></select></div>
     </div>
     <div class="actions"><button class="btn soft" type="button" id="clearLibraryFilters">Limpar filtros</button><span class="micro" id="libraryResults" aria-live="polite"></span></div>
@@ -2296,7 +2296,7 @@ function reply(input){
  const contextual=/isso|esse conceito|esse assunto|o tema|a materia|explique melhor|nao entendi|de novo|mais simples/.test(n);
  const c=queried||(contextual&&session?session.content:null);
  if(c){if(n.includes("exemplo"))return"Exemplo: "+c.example;if(n.includes("como")||n.includes("funciona"))return"Como funciona: "+c.how;if(n.includes("aplica")||n.includes("serve"))return"Aplicação: "+c.apply;if(n.includes("resum")||n.includes("sintese"))return"Resumo:\n1) "+c.concept+"\n2) "+c.how+"\n3) "+c.apply;return c.concept+"\n\n"+c.how+"\n\nExemplo: "+c.example+"\n\nAgora explique o tema em duas frases com suas palavras."}
- return"Posso ajudar com explicações locais sobre frações, raiz quadrada, potenciação, porcentagem, geometria básica, números decimais, fotossíntese, células, ciclo da água, Sistema Solar, gramática e Revolução Industrial. Diga o tema e, se possível, a série escolar. Para assuntos fora da biblioteca revisada, prefiro pedir mais contexto a inventar uma resposta. A versão local não consulta a internet nem substitui uma IA conectada.";
+ return"A biblioteca local de segunda geração reúne mais de 100 conteúdos em Matemática, Ciências, Biologia, Física, Química, Português, Inglês, História, Geografia, Filosofia, Sociologia, Computação e estratégias de aprendizagem. Informe o tema com outras palavras ou escolha um conteúdo na Biblioteca. Para assuntos sem correspondência suficiente, prefiro pedir contexto e indicar uma fonte confiável a inventar uma resposta. A versão local funciona sem internet, mas não consulta a web nem substitui uma IA conectada.";
 }
 
 function runLocalTutorQA(){
