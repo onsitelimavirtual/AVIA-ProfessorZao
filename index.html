@@ -2263,7 +2263,7 @@ function localTutorReply(input){
  if(/^(obrigad[oa]|valeu|agradeco)/.test(n))return"Por nada! Aprender é construir passo a passo. Quer praticar com uma questão curta?";
  const sqrt=n.match(/(?:raiz quadrada de\s*|sqrt\s*\(?|√\s*)(\d+(?:[.,]\d+)?)/);
  if(sqrt){const v=Number(sqrt[1].replace(",","."));if(v>=0){const r=Math.sqrt(v),lo=Math.floor(r);if(Math.abs(r-Math.round(r))<1e-10)return"√"+v+" = "+Math.round(r)+", porque "+Math.round(r)+" × "+Math.round(r)+" = "+v+". Esse é o resultado exato.";return"√"+v+" ≈ "+Number(r.toFixed(4))+". Para estimar: "+lo+"² = "+lo**2+" e "+(lo+1)+"² = "+(lo+1)**2+". Portanto, a raiz está entre "+lo+" e "+(lo+1)+". A raiz quadrada é o número não negativo que, multiplicado por si mesmo, resulta no valor inicial."}return"Nos números reais, não existe raiz quadrada de um número negativo. Podemos estudar números complexos se esse for seu objetivo."}
- const lesson=localTutorLessons.map(x=>({x,score:findContent(x.title)?.id===x.id?100:0})).sort((a,b)=>b.score-a.score)[0]?.x; if(!lesson||!findContent(lesson.title))return null;
+ const found=findContent(input); const lesson=found?.id?localTutorLessons.find(x=>x.id===found.id):null;
  if(lesson){
   if(/exemplo|mostra|demonstr/.test(n))return"Exemplo — "+lesson.title+": "+lesson.example;
   if(/passo|resolver|como fazer|procedimento/.test(n))return"Como fazer — "+lesson.title+": "+lesson.steps+" "+lesson.example;
