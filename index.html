@@ -2428,4 +2428,97 @@ renderAll();renderSourceRegistry();renderMicroLesson();renderSupportMonitor();re
 })();
 </script>
 
+
+<!-- AVIA: modal de ajuda acessível, com bloqueio da página de fundo e contraste reforçado -->
+<style id="avia-help-modal-fix">
+.help-sheet{
+  z-index:2147483000!important;
+  max-height:min(82dvh,760px)!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-y!important;
+  background:#fff!important;
+  color:#101c2d!important;
+  border:2px solid #b8c9dc!important;
+  box-shadow:0 18px 55px rgba(0,0,0,.38)!important;
+  scrollbar-width:thin!important;
+}
+.help-sheet.open::before{
+  content:""!important;
+  position:fixed!important;
+  inset:0!important;
+  z-index:-1!important;
+  background:rgba(5,17,33,.82)!important;
+  -webkit-backdrop-filter:blur(3px)!important;
+  backdrop-filter:blur(3px)!important;
+}
+.help-sheet .kicker{color:#0759a6!important;font-weight:900!important;letter-spacing:.08em!important}
+.help-sheet h3{color:#101c2d!important;font-size:clamp(21px,5vw,27px)!important}
+.help-sheet .help-action{
+  background:#f4f8fd!important;
+  border:2px solid #b7c8da!important;
+  color:#111d2c!important;
+  min-height:88px!important;
+}
+.help-sheet .help-action strong{color:#101c2d!important;font-size:clamp(16px,4vw,19px)!important}
+.help-sheet .help-action .micro,.help-sheet .help-action span{
+  color:#42546a!important;font-size:15px!important;line-height:1.45!important
+}
+.help-sheet #helpAnswer{
+  background:#e8f3ff!important;border:2px solid #a9cbed!important;
+  color:#173c61!important;font-weight:650!important
+}
+.help-sheet #closeHelp{
+  background:#e4effb!important;border:2px solid #b5cce5!important;
+  color:#123c67!important;font-weight:850!important
+}
+@media(max-width:600px){
+  .help-sheet{inset:auto 10px max(10px,env(safe-area-inset-bottom)) 10px!important;
+    width:auto!important;max-width:none!important;padding:16px!important;
+    max-height:calc(100dvh - 28px)!important;border-radius:22px!important}
+  .help-grid{grid-template-columns:1fr!important;gap:8px!important}
+  .help-sheet .help-action{min-height:70px!important;padding:12px 14px!important}
+}
+body.avia-help-scroll-lock{overscroll-behavior:none!important}
+</style>
+<script id="avia-help-modal-fix-script">
+(function(){
+  const sheet=document.getElementById('helpSheet');
+  const openBtn=document.getElementById('smartHelpBtn');
+  const closeBtn=document.getElementById('closeHelp');
+  if(!sheet||!openBtn||!closeBtn)return;
+  let savedY=0,locked=false;
+  function lockPage(){
+    if(locked)return;locked=true;savedY=window.scrollY||window.pageYOffset||0;
+    document.body.classList.add('avia-help-scroll-lock');
+    document.body.style.position='fixed';
+    document.body.style.top=(-savedY)+'px';
+    document.body.style.left='0';document.body.style.right='0';
+    document.body.style.width='100%';
+  }
+  function unlockPage(){
+    if(!locked)return;locked=false;
+    document.body.classList.remove('avia-help-scroll-lock');
+    document.body.style.position='';
+    document.body.style.top='';
+    document.body.style.left='';document.body.style.right='';
+    document.body.style.width='';
+    window.scrollTo(0,savedY);
+  }
+  openBtn.addEventListener('click',lockPage);
+  closeBtn.addEventListener('click',unlockPage);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&sheet.classList.contains('open')){
+      sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');unlockPage();
+      openBtn.focus();
+    }
+  });
+  const observer=new MutationObserver(function(){
+    if(sheet.classList.contains('open'))lockPage();else unlockPage();
+  });
+  observer.observe(sheet,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+
 </body></html>
