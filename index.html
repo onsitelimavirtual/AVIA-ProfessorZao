@@ -1533,8 +1533,18 @@ function generic(topic,subject){
   flash:[["Primeiro passo seguro","Consultar uma fonte didática validada."],["Como checar entendimento?","Explicar sem consultar e depois verificar."],["Limite do tutor","Não realizar diagnóstico psicológico ou clínico."]]
  }
 }
-function save(){localStorage.setItem("avia2.stats",JSON.stringify(stats));localStorage.setItem("avia2.history",JSON.stringify(history));localStorage.setItem("avia3.reviews",JSON.stringify(reviewQueue));localStorage.setItem("avia6.discoveries",JSON.stringify(discoveries));if(window.AVIA_SYNC&&typeof window.AVIA_SYNC.schedule==="function")window.AVIA_SYNC.schedule()}
+function save(){const p=window.AVIA_ACCOUNT_ID?"avia_user_"+window.AVIA_ACCOUNT_ID+"_":"";localStorage.setItem(p+"avia2.stats",JSON.stringify(stats));localStorage.setItem(p+"avia2.history",JSON.stringify(history));localStorage.setItem(p+"avia3.reviews",JSON.stringify(reviewQueue));localStorage.setItem(p+"avia6.discoveries",JSON.stringify(discoveries));if(window.AVIA_SYNC&&typeof window.AVIA_SYNC.schedule==="function")window.AVIA_SYNC.schedule()}
 window.AVIA_PROGRESS_BRIDGE={
+ setAccount:function(userId){
+  const id=userId||null;if((window.AVIA_ACCOUNT_ID||null)===id)return;
+  save();window.AVIA_ACCOUNT_ID=id;
+  const p=id?"avia_user_"+id+"_":"";
+  try{stats={...def,...JSON.parse(localStorage.getItem(p+"avia2.stats")||"{}")}}catch(e){stats={...def}}
+  try{history=JSON.parse(localStorage.getItem(p+"avia2.history")||"[]");if(!Array.isArray(history))history=[]}catch(e){history=[]}
+  try{reviewQueue=JSON.parse(localStorage.getItem(p+"avia3.reviews")||"[]");if(!Array.isArray(reviewQueue))reviewQueue=[]}catch(e){reviewQueue=[]}
+  try{discoveries=JSON.parse(localStorage.getItem(p+"avia6.discoveries")||"[]");if(!Array.isArray(discoveries))discoveries=[]}catch(e){discoveries=[]}
+  if(typeof renderAll==="function")renderAll();
+ },
  export:function(){return {stats:JSON.parse(JSON.stringify(stats)),history:JSON.parse(JSON.stringify(history)),reviewQueue:JSON.parse(JSON.stringify(reviewQueue)),discoveries:JSON.parse(JSON.stringify(discoveries))}},
  import:function(remote){
   if(!remote||typeof remote!=="object")return;
