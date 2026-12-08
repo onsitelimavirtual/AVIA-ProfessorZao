@@ -67,6 +67,7 @@
  const known=new Set(lessons.map(x=>x.id));
  v63.forEach(x=>{if(!known.has(x.id))lessons.push(x)});
 
+ const uniqueLessons=new Map(); lessons.forEach(x=>uniqueLessons.set(x.id,x)); lessons.splice(0,lessons.length,...uniqueLessons.values());
  window.AVIA_LIBRARY=lessons;
  window.AVIA_KB=Object.fromEntries(lessons.map(x=>[x.id,x]));
  window.AVIA_LIBRARY_SOURCES=[
