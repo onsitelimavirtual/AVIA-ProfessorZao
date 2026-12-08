@@ -2553,67 +2553,6 @@ body.avia-help-scroll-lock{overscroll-behavior:none!important}
 .help-sheet.open::before{content:none!important;display:none!important}
 </style>
 
-<!-- AVIA: ações da Ajuda Rápida passam a executar navegação e abrir o conteúdo correspondente -->
-<script id="avia-help-actions-fix">
-(function(){
-  const $=(s,r=document)=>r.querySelector(s);
-  const close=()=>{
-    const sheet=$('#helpSheet'),btn=$('#closeHelp');
-    if(sheet){sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true')}
-    if(btn)btn.click();
-  };
-  function showInTutor(message){
-    if(typeof addBot==='function')addBot(message);
-    if(typeof go==='function')go('tutor');
-    close();
-    const chat=$('#chat');
-    if(chat)chat.scrollTop=chat.scrollHeight;
-  }
-  function runHelp(kind){
-    const activeSession=typeof session!=='undefined'?session:null;
-    if(kind==='read'){
-      const text=activeSession
-        ? [activeSession.content.concept,activeSession.content.example].filter(Boolean).join(' Exemplo: ')
-        : 'Escolha um assunto na tela Início para começar.';
-      if(typeof speakChild==='function')speakChild(text);
-      const answer=$('#helpAnswer');if(answer)answer.textContent='Estou lendo a explicação atual em voz alta.';
-      return;
-    }
-    if(!activeSession){
-      close();
-      if(typeof go==='function')go('inicio');
-      setTimeout(()=>{const topic=$('#topic');if(topic)topic.focus()},350);
-      if(typeof toast==='function')toast('Primeiro, escolha um assunto na tela Início.');
-      return;
-    }
-    if(kind==='simpler'){
-      const concept=activeSession.content&&activeSession.content.concept||'Vamos começar pela ideia principal.';
-      const first=concept.split(/[.!?]/)[0].trim();
-      showInTutor('Vamos explicar de um jeito mais simples: '+(first||concept)+'. Uma ideia por vez. Agora, tente dizer essa ideia com suas próprias palavras.');
-      return;
-    }
-    if(kind==='example'){
-      const example=activeSession.content&&activeSession.content.example||'Pense em uma situação do seu dia a dia em que esse assunto aparece.';
-      showInTutor('Veja um exemplo concreto sobre '+activeSession.topic+': '+example+' Depois, tente criar um exemplo parecido.');
-      return;
-    }
-    if(kind==='step'){
-      const decision=typeof decideNext==='function'?decideNext():null;
-      const target=decision&&decision.target;
-      const valid=target&&document.getElementById(target);
-      close();
-      if(valid&&typeof go==='function'){
-        go(target);
-        if(typeof toast==='function')toast('Próximo passo: '+(decision.title||'continue sua aprendizagem')+'.');
-      }else{
-        showInTutor('Primeiro passo: leia a ideia principal do tema e explique-a com suas palavras.');
-      }
-    }
-  }
-  document.querySelectorAll('#helpSheet [data-help]').forEach(button=>{
-    button.onclick=function(event){event.preventDefault();runHelp(button.dataset.help)};
-  });
-})();
-</script>
+
 
 </body></html>
