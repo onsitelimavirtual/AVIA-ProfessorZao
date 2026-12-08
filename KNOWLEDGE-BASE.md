@@ -1,0 +1,65 @@
+# Biblioteca de Conhecimento Local — AVIA ProfessorZão
+
+## Visão geral
+
+A biblioteca é carregada pelo arquivo `knowledge-base.js` e funciona sem chamadas de rede. A interface de consulta está na seção **Biblioteca** do portal.
+
+- `knowledge-base.js`: acervo didático estruturado, metadados e referências.
+- `index.html`: busca, filtros responsivos, abertura de sessões e integração com o tutor.
+- A biblioteca é independente do motor de conversa: novos conteúdos podem ser adicionados sem reescrever a interface.
+
+## Estrutura de cada conteúdo
+
+Cada registro contém:
+
+- `id`: identificador estável e único.
+- `subject`, `title`, `level`: área, título e etapa sugerida.
+- `keys`: sinônimos e termos de busca normalizados pelo tutor.
+- `concept`: explicação central.
+- `steps`: sequência didática para compreender ou resolver.
+- `example`: exemplo desenvolvido.
+- `practice`, `answer`: questão de recuperação ativa e resposta esperada.
+- `source`, `sourceUrl`: referência externa para aprofundamento.
+- `reviewStatus`, `reviewedAt`: estado editorial e data de revisão do registro.
+- `code`: habilidade BNCC quando aplicável e conhecida.
+
+## Critérios editoriais
+
+1. Preferir documentos normativos, órgãos públicos, universidades e instituições científicas.
+2. Separar definição, procedimento, exemplo e aplicação.
+3. Incluir ao menos uma questão que possa ser respondida pelo próprio conteúdo.
+4. Evitar dados voláteis (população atual, rankings, taxas, preços) sem data, fonte e atualização.
+5. Não transformar inferências em fatos; explicitar aproximações, condições e limites.
+6. Não atribuir aprovação, endosso ou revisão institucional a uma síntese autoral.
+7. Revisar cálculos, unidades, gabaritos, linguagem e adequação à etapa escolar antes de publicar.
+8. Em caso de dúvida, preferir resposta limitada e encaminhar para fonte primária.
+
+## Referências gerais
+
+- BNCC — MEC: https://basenacionalcomum.mec.gov.br/a-base
+- Matrizes e escalas — Inep/SAEB: https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/saeb/matrizes-e-escalas
+- IBGE Educa: https://educa.ibge.gov.br/
+- NASA — Planetas: https://science.nasa.gov/solar-system/planets/
+
+As matrizes do SAEB são referências de avaliação e não equivalem ao currículo completo. A BNCC orienta a organização curricular, mas a etapa indicada em cada registro é uma sugestão de estudo, não uma classificação oficial de habilidade.
+
+## Limites conhecidos
+
+- O acervo é local, finito e não aprende automaticamente com conversas.
+- A referência externa pode exigir internet; o conteúdo sintetizado permanece disponível offline.
+- A presença de uma referência não significa que cada frase foi validada pela instituição citada.
+- O motor local não substitui professor, livro didático, currículo da rede ou uma IA generativa com recuperação de fontes.
+- Conteúdos de saúde, direito, finanças e segurança devem ser tratados com cautela e fontes especializadas.
+
+## Como adicionar conteúdo
+
+1. Adicione um novo registro usando a função `add(...)` em `knowledge-base.js`.
+2. Use um `id` único e termos em `keys` que correspondam à linguagem natural dos estudantes.
+3. Escreva explicação, passos, exemplo, exercício e resposta de forma coerente entre si.
+4. Escolha uma referência primária adequada e preencha a URL.
+5. Atualize a data de revisão e a habilidade BNCC somente se tiver certeza.
+6. Execute o autoteste na seção **QA** e teste manualmente a busca, a sessão e o exercício no celular e no computador.
+
+## Testes automatizados disponíveis no portal
+
+A seção QA verifica quantidade mínima de conteúdos, preenchimento de campos didáticos, presença de exercícios e referências, além de testes do motor de respostas. Esses testes estruturais não substituem revisão pedagógica humana ou validação independente de todos os fatos.
