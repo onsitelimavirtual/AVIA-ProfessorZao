@@ -2334,18 +2334,28 @@ function renderLibrary(){
   levelSelect.value=levels.includes(selectedLevel)?selectedLevel:"";
  }
  const subject=$("#librarySubject")?.value||"",level=levelSelect?.value||"";
- const filtered=items.filter(x=>{
-  const hay=norm([x.title,x.subject,x.level,x.concept,x.steps,x.example,...(x.keys||[])].join(" "));
-  const matchText=!q||hay.includes(q),matchSubject=!subject||x.subject===subject,matchLevel=!level||x.level===level;
-  return matchText&&matchSubject&&matchLevel;
- });
+ const queryTokens=q.split(/[^a-z0-9]+/).filter(Boolean);
+ const filtered=items.map(x=>{
+  const title=norm(x.title),keys=(x.keys||[]).map(norm);
+  const hay=norm([x.id,x.title,x.subject,x.level,x.concept,x.steps,x.example,x.practice,...(x.keys||[])].join(" "));
+  const matched=queryTokens.filter(t=>hay.includes(t)).length;
+  let score=queryTokens.length?matched/queryTokens.length*50:0;
+  if(q&&title===q)score+=100;
+  if(q&&title.includes(q))score+=45;
+  if(q&&keys.some(k=>k===q))score+=70;
+  if(q&&keys.some(k=>k.includes(q)))score+=25;
+  return {item:x,score,matched,hay};
+ }).filter(v=>{
+  const matchText=!queryTokens.length||v.matched===queryTokens.length;
+  return matchText&&(!subject||v.item.subject===subject)&&(!level||v.item.level===level);
+ }).sort((a,b)=>b.score-a.score).map(v=>v.item);
  const grid=$("#libraryGrid");if(!grid)return;
  $("#libraryCount").textContent=items.length+" conteúdos locais";
  $("#libraryResults").textContent=filtered.length+" resultado(s)";
  grid.innerHTML=filtered.length?filtered.map(x=>`<article class="library-card">
   <div class="library-meta"><span class="library-tag">${libraryEscape(x.subject)}</span><span class="library-tag">${libraryEscape(x.level)}</span></div>
   <h3>${libraryEscape(x.title)}</h3><p>${libraryEscape(x.concept)}</p>
-  <details class="library-detail"><summary>Ver explicação, etapas e exercício</summary><p>${libraryEscape(x.steps)}</p><p><strong>Exemplo:</strong> ${libraryEscape(x.example)}</p><p><strong>Pratique:</strong> ${libraryEscape(x.practice)}</p><p><strong>Resposta esperada:</strong> ${libraryEscape(x.answer)}</p><p class="micro">Referência: ${libraryEscape(x.source)}</p></details>
+  <details class="library-detail"><summary>Ver explicação, etapas e exercício</summary><p>${libraryEscape(x.steps)}</p><p><strong>Exemplo:</strong> ${libraryEscape(x.example)}</p><p><strong>Pratique:</strong> ${libraryEscape(x.practice)}</p><p><strong>Resposta esperada:</strong> ${libraryEscape(x.answer)}</p><p class="micro">Referência: ${libraryEscape(x.source)} · <a href="${libraryEscape(x.sourceUrl)}" target="_blank" rel="noopener noreferrer">Consultar fonte</a></p></details>
   <div class="library-spacer"></div>
   <button class="btn primary" type="button" data-library-id="${libraryEscape(x.id)}">Estudar este conteúdo</button>
  </article>`).join(""):'<div class="library-empty">Nenhum conteúdo corresponde aos filtros. Tente outra palavra ou limpe os filtros.</div>';
