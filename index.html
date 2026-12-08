@@ -2277,7 +2277,7 @@ function runLocalTutorQA(){
   ["Cálculo percentual",()=>reply("Quanto é 20% de 150?").includes("30")],
   ["Operação aritmética",()=>reply("Quanto é 12 × 8?").includes("96")],
   ["Explicação de frações",()=>reply("Explique frações").includes("numerador")],
-  ["Troca de assunto sem herdar a sessão anterior",()=>{session={content:kb["fracoes"]};return reply("Explique raiz quadrada").includes("√25")}],
+  ["Troca de assunto sem herdar a sessão anterior",()=>{session={content:kb["fracoes"]};return reply("Explique raiz quadrada").includes("radiciação")}],
   ["Tema desconhecido sem invenção",()=>reply("Explique um tema não cadastrado").includes("não consulta a internet")],
   ["Biblioteca com pelo menos 30 conteúdos",()=>Array.isArray(window.AVIA_LIBRARY)&&window.AVIA_LIBRARY.length>=30],
   ["Todos os conteúdos têm explicação, etapas e exemplo",()=>window.AVIA_LIBRARY.every(x=>x.concept?.length>80&&x.steps?.length>40&&x.example?.length>20)],
