@@ -1482,15 +1482,38 @@ const kb={
 
 function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim()}
 function findContent(topic){
- let n=norm(topic),k=Object.keys(kb).find(x=>n.includes(x)||x.includes(n));
- if(k)return kb[k];
- const lesson=localTutorLessons.find(x=>x.keys.some(key=>n.includes(norm(key))||norm(key).includes(n)));
- if(!lesson)return null;
+ const n=norm(topic),tokens=n.split(/[^a-z0-9]+/).filter(t=>t.length>1&&!["explique","sobre","quero","saber","fale","para","com","uma","como","funciona","tema","assunto"].includes(t));
+ if(!n||!tokens.length)return null;
+ const score=(item)=>{
+  const title=norm(item.title||""),subject=norm(item.subject||""),keys=(item.keys||[]).map(norm),hay=norm([item.id,item.title,item.subject,item.level,item.concept,item.steps,item.example,...(item.keys||[])].join(" "));
+  let s=0;
+  if(title===n||norm(item.id||"")===n)s+=120;
+  if(keys.some(k=>k===n))s+=110;
+  if(title.includes(n)||n.includes(title))s+=65;
+  for(const t of tokens){
+   if(keys.some(k=>k===t||k.startsWith(t)||t.startsWith(k)))s+=14;
+   else if(title.includes(t))s+=10;
+   else if(hay.includes(t))s+=3;
+  }
+  if(subject&&tokens.includes(subject))s+=8;
+  const coverage=tokens.filter(t=>hay.includes(t)).length/Math.max(1,tokens.length);
+  s+=coverage*20;
+  return s;
+ };
+ const legacy=Object.keys(kb).map(k=>({id:k,title:k,keys:[k],concept:kb[k].concept,steps:kb[k].how,example:kb[k].example,subject:""}));
+ const candidates=[...localTutorLessons,...legacy].map(item=>({item,score:score(item)})).sort((a,b)=>b.score-a.score);
+ const best=candidates[0];
+ if(!best||best.score<18)return null;
+ if(best.item.qs)return best.item;
+ const lesson=best.item;
+ const source=lesson.sourceUrl?{label:lesson.source,url:lesson.sourceUrl}:null;
  return {
+  id:lesson.id,title:lesson.title,subject:lesson.subject,level:lesson.level,
   concept:lesson.concept,how:lesson.steps,example:lesson.example,
-  apply:"Aplique o conceito em situações novas e confira o raciocínio, não apenas o resultado.",
+  apply:"Aplique o conceito em situações novas, explique o raciocínio e confira as condições e unidades.",
+  source,reviewStatus:lesson.reviewStatus,
   qs:[[lesson.practice,[lesson.answer,"Ainda não sei; preciso rever o conceito.","Vou tentar novamente depois de estudar o exemplo."],0,"Resposta esperada: "+lesson.answer]],
-  flash:[[lesson.title,lesson.concept],["Exemplo",lesson.example],["Pratique",lesson.practice+" "+lesson.answer]]
+  flash:[[lesson.title,lesson.concept],["Etapas",lesson.steps],["Exemplo",lesson.example],["Pratique",lesson.practice+" "+lesson.answer]]
  };
 }
 function safe(s){return String(s||"").replace(/[<>]/g,"")}
@@ -2240,12 +2263,14 @@ function localTutorReply(input){
  if(/^(obrigad[oa]|valeu|agradeco)/.test(n))return"Por nada! Aprender é construir passo a passo. Quer praticar com uma questão curta?";
  const sqrt=n.match(/(?:raiz quadrada de\s*|sqrt\s*\(?|√\s*)(\d+(?:[.,]\d+)?)/);
  if(sqrt){const v=Number(sqrt[1].replace(",","."));if(v>=0){const r=Math.sqrt(v),lo=Math.floor(r);if(Math.abs(r-Math.round(r))<1e-10)return"√"+v+" = "+Math.round(r)+", porque "+Math.round(r)+" × "+Math.round(r)+" = "+v+". Esse é o resultado exato.";return"√"+v+" ≈ "+Number(r.toFixed(4))+". Para estimar: "+lo+"² = "+lo**2+" e "+(lo+1)+"² = "+(lo+1)**2+". Portanto, a raiz está entre "+lo+" e "+(lo+1)+". A raiz quadrada é o número não negativo que, multiplicado por si mesmo, resulta no valor inicial."}return"Nos números reais, não existe raiz quadrada de um número negativo. Podemos estudar números complexos se esse for seu objetivo."}
- const lesson=localTutorLessons.find(x=>x.keys.some(k=>n.includes(norm(k))));
+ const lesson=localTutorLessons.map(x=>({x,score:findContent(x.title)?.id===x.id?100:0})).sort((a,b)=>b.score-a.score)[0]?.x; if(!lesson||!findContent(lesson.title))return null;
  if(lesson){
   if(/exemplo|mostra|demonstr/.test(n))return"Exemplo — "+lesson.title+": "+lesson.example;
   if(/passo|resolver|como fazer|procedimento/.test(n))return"Como fazer — "+lesson.title+": "+lesson.steps+" "+lesson.example;
-  if(/exercicio|questao|pratic|teste|pergunta/.test(n))return"Vamos praticar — "+lesson.title+": "+lesson.practice;
+  if(/exercicio|questao|pratic|teste|pergunta/.test(n))return"Vamos praticar — "+lesson.title+": "+lesson.practice+" Tente responder antes de consultar o gabarito.";
   if(/resumo|resumir|sintese/.test(n))return"Resumo — "+lesson.title+": "+lesson.concept+" "+lesson.steps;
+  if(/aplica|cotidiano|serve|utilidade/.test(n))return"Aplicação — "+lesson.title+": "+(findContent(lesson.title)?.apply||"Relacione o conceito a uma situação real e explique o raciocínio.");
+  if(/fonte|referencia|referência|aprofund/.test(n)){const ref=findContent(lesson.title)?.source;return ref?"Referência para aprofundamento — "+ref.label+": "+ref.url:"Não há uma referência específica cadastrada para este conteúdo; consulte materiais oficiais da área."}
   if(/defin|o que e|explique|explica|fale sobre|conceito/.test(n))return lesson.title+": "+lesson.concept+" "+lesson.steps+" "+lesson.example+" Para conferir: "+lesson.practice;
   return lesson.title+": "+lesson.concept+" "+lesson.steps+" Exemplo: "+lesson.example;
  }
@@ -2318,7 +2343,7 @@ function renderLibrary(){
  grid.innerHTML=filtered.length?filtered.map(x=>`<article class="library-card">
   <div class="library-meta"><span class="library-tag">${libraryEscape(x.subject)}</span><span class="library-tag">${libraryEscape(x.level)}</span></div>
   <h3>${libraryEscape(x.title)}</h3><p>${libraryEscape(x.concept)}</p>
-  <div class="micro">Exemplo: ${libraryEscape(x.example)}</div>
+  <details class="library-detail"><summary>Ver explicação, etapas e exercício</summary><p>${libraryEscape(x.steps)}</p><p><strong>Exemplo:</strong> ${libraryEscape(x.example)}</p><p><strong>Pratique:</strong> ${libraryEscape(x.practice)}</p><p><strong>Resposta esperada:</strong> ${libraryEscape(x.answer)}</p><p class="micro">Referência: ${libraryEscape(x.source)}</p></details>
   <div class="library-spacer"></div>
   <button class="btn primary" type="button" data-library-id="${libraryEscape(x.id)}">Estudar este conteúdo</button>
  </article>`).join(""):'<div class="library-empty">Nenhum conteúdo corresponde aos filtros. Tente outra palavra ou limpe os filtros.</div>';
@@ -2771,6 +2796,10 @@ body.avia-help-scroll-lock{overscroll-behavior:none!important}
 .library-card .library-meta{display:flex;flex-wrap:wrap;gap:6px}
 .library-tag{display:inline-flex;padding:5px 9px;border-radius:999px;background:#eaf3ff;color:#164a80;font-size:.78rem;font-weight:750}
 .library-card .library-spacer{flex:1}
+.library-detail{border-top:1px solid #e2e9f2;padding-top:8px;color:#42536a;font-size:.92rem;line-height:1.5}
+.library-detail summary{cursor:pointer;font-weight:750;color:#164a80;padding:7px 0}
+.library-detail p{margin:8px 0}
+
 .library-card button{width:100%;min-height:44px}
 .library-sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
 .library-source{padding:12px;border:1px solid #d8e2ef;border-radius:12px;background:#f8fbff}
