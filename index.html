@@ -2307,6 +2307,9 @@ function runLocalTutorQA(){
   ["Biblioteca de segunda geração com pelo menos 100 conteúdos",()=>Array.isArray(window.AVIA_LIBRARY)&&window.AVIA_LIBRARY.length>=100],
   ["Todos os conteúdos recuperáveis pelo título",()=>window.AVIA_LIBRARY.every(x=>findContent(x.title)?.id===x.id)],
   ["Conteúdos com identificadores únicos",()=>new Set(window.AVIA_LIBRARY.map(x=>x.id)).size===window.AVIA_LIBRARY.length],
+  ["Todos os conteúdos têm explicação, etapas, exemplo, exercício e resposta",()=>window.AVIA_LIBRARY.every(x=>x.concept?.length>80&&x.steps?.length>40&&x.example?.length>20&&x.practice?.length>10&&x.answer?.length>5)],
+  ["Todos os conteúdos possuem referência e metadados editoriais",()=>window.AVIA_LIBRARY.every(x=>x.sourceUrl?.startsWith("https://")&&x.reviewStatus&&x.reviewedAt)],
+  ["Tutor recupera assunto da segunda geração",()=>reply("Explique pensamento computacional").toLowerCase().includes("algoritmo")],
   ["Todos os conteúdos têm explicação, etapas e exemplo",()=>window.AVIA_LIBRARY.every(x=>x.concept?.length>80&&x.steps?.length>40&&x.example?.length>20)],
   ["Todos os conteúdos têm exercício e resposta",()=>window.AVIA_LIBRARY.every(x=>x.practice?.length>10&&x.answer?.length>5)],
   ["Todos os conteúdos têm metadados e referência",()=>window.AVIA_LIBRARY.every(x=>x.id&&x.subject&&x.level&&x.sourceUrl&&x.reviewStatus)]
