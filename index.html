@@ -1349,7 +1349,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 
 <section id="qa" class="view">
   <div class="topbar"><div><div class="kicker">Qualidade e confiança</div><h2>QA 6.2</h2><p>Checagens explícitas de produto, conteúdo e segurança.</p></div></div>
-  <div class="card" style="margin-top:16px"><h3>Autoteste do ProfessorZão local</h3><p>Execute verificações reproduzíveis do motor de respostas: conceitos, cálculos, contexto e tratamento de perguntas fora da base.</p><button class="btn primary" type="button" id="runTutorQA">Executar QA do tutor</button><div id="tutorQaResults" class="notice" style="margin-top:12px" aria-live="polite">Aguardando execução dos testes.</div></div>
+  <div class="card" style="margin-top:16px"><h3>Autoteste do ProfessorZão local</h3><p>Motor local determinístico com biblioteca pedagógica revisada e cálculos básicos. Funciona sem internet; não é um modelo generativo e não deve inventar fatos fora da base.</p><button class="btn primary" type="button" id="runTutorQA">Executar QA do tutor</button><div id="tutorQaResults" class="notice" style="margin-top:12px" aria-live="polite">Aguardando execução dos testes.</div></div>
   <div class="card">
     <div class="qa-row"><span>Identidade visual e logomarca integradas</span><span class="ok">OK</span></div>
     <div class="qa-row"><span>Favicon personalizado AVIA</span><span class="ok">OK</span></div>
@@ -1464,7 +1464,18 @@ const kb={
 };
 
 function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim()}
-function findContent(topic){let n=norm(topic);let k=Object.keys(kb).find(x=>n.includes(x)||x.includes(n));return k?kb[k]:null}
+function findContent(topic){
+ let n=norm(topic),k=Object.keys(kb).find(x=>n.includes(x)||x.includes(n));
+ if(k)return kb[k];
+ const lesson=localTutorLessons.find(x=>x.keys.some(key=>n.includes(norm(key))||norm(key).includes(n)));
+ if(!lesson)return null;
+ return {
+  concept:lesson.concept,how:lesson.steps,example:lesson.example,
+  apply:"Aplique o conceito em situações novas e confira o raciocínio, não apenas o resultado.",
+  qs:[[lesson.practice,[lesson.answer,"Ainda não sei; preciso rever o conceito.","Vou tentar novamente depois de estudar o exemplo."],0,"Resposta esperada: "+lesson.answer]],
+  flash:[[lesson.title,lesson.concept],["Exemplo",lesson.example],["Pratique",lesson.practice+" "+lesson.answer]]
+ };
+}
 function safe(s){return String(s||"").replace(/[<>]/g,"")}
 function generic(topic,subject){
  return {
@@ -2249,6 +2260,7 @@ function runLocalTutorQA(){
   ["Cálculo percentual",()=>reply("Quanto é 20% de 150?").includes("30")],
   ["Operação aritmética",()=>reply("Quanto é 12 × 8?").includes("96")],
   ["Explicação de frações",()=>reply("Explique frações").includes("numerador")],
+  ["Troca de assunto sem herdar a sessão anterior",()=>{session={content:kb["fracoes"]};return reply("Explique raiz quadrada").includes("√25")}],
   ["Tema desconhecido sem invenção",()=>reply("Explique um tema não cadastrado").includes("não consulta a internet")]
  ];
  const out=[];let passed=0;
