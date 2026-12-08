@@ -1349,6 +1349,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 
 <section id="qa" class="view">
   <div class="topbar"><div><div class="kicker">Qualidade e confiança</div><h2>QA 6.2</h2><p>Checagens explícitas de produto, conteúdo e segurança.</p></div></div>
+  <div class="card" style="margin-top:16px"><h3>Autoteste do ProfessorZão local</h3><p>Execute verificações reproduzíveis do motor de respostas: conceitos, cálculos, contexto e tratamento de perguntas fora da base.</p><button class="btn primary" type="button" id="runTutorQA">Executar QA do tutor</button><div id="tutorQaResults" class="notice" style="margin-top:12px" aria-live="polite">Aguardando execução dos testes.</div></div>
   <div class="card">
     <div class="qa-row"><span>Identidade visual e logomarca integradas</span><span class="ok">OK</span></div>
     <div class="qa-row"><span>Favicon personalizado AVIA</span><span class="ok">OK</span></div>
@@ -2209,6 +2210,8 @@ function localTutorReply(input){
  if(!n)return"Escreva sua dúvida para começarmos.";
  if(/^(oi|ola|bom dia|boa tarde|boa noite)[!. ]*$/.test(n))return"Olá! Sou o ProfessorZão. Posso explicar um conceito, resolver um exemplo passo a passo ou propor um exercício. Qual assunto você quer estudar?";
  if(/^(obrigad[oa]|valeu|agradeco)/.test(n))return"Por nada! Aprender é construir passo a passo. Quer praticar com uma questão curta?";
+ const sqrt=n.match(/(?:raiz quadrada de|sqrt\s*\(?|√\s*)(\d+(?:[.,]\d+)?)/);
+ if(sqrt){const v=Number(sqrt[1].replace(",","."));if(v>=0){const r=Math.sqrt(v),lo=Math.floor(r);if(Math.abs(r-Math.round(r))<1e-10)return"√"+v+" = "+Math.round(r)+", porque "+Math.round(r)+" × "+Math.round(r)+" = "+v+". Esse é o resultado exato.";return"√"+v+" ≈ "+Number(r.toFixed(4))+". Para estimar: "+lo+"² = "+lo**2+" e "+(lo+1)+"² = "+(lo+1)**2+". Portanto, a raiz está entre "+lo+" e "+(lo+1)+". A raiz quadrada é o número não negativo que, multiplicado por si mesmo, resulta no valor inicial."}return"Nos números reais, não existe raiz quadrada de um número negativo. Podemos estudar números complexos se esse for seu objetivo."}
  const lesson=localTutorLessons.find(x=>x.keys.some(k=>n.includes(norm(k))));
  if(lesson){
   if(/exemplo|mostra|demonstr/.test(n))return"Exemplo — "+lesson.title+": "+lesson.example;
@@ -2220,8 +2223,7 @@ function localTutorReply(input){
  }
  const percent=n.match(/(\d+(?:[.,]\d+)?)\s*%\s*(?:de|do|da)\s*(\d+(?:[.,]\d+)?)/);
  if(percent){const p=Number(percent[1].replace(",",".")),v=Number(percent[2].replace(",",".")),r=p/100*v;return p+"% de "+v+" = "+p+"/100 × "+v+" = "+Number(r.toFixed(6))+". Transforme a porcentagem em fração sobre 100 e multiplique pelo valor."}
- const sqrt=n.match(/(?:raiz quadrada de|sqrt\s*\(?|√\s*)(\d+(?:[.,]\d+)?)/);
- if(sqrt){const v=Number(sqrt[1].replace(",","."));if(v>=0){const r=Math.sqrt(v),lo=Math.floor(r);if(Math.abs(r-Math.round(r))<1e-10)return"√"+v+" = "+Math.round(r)+", porque "+Math.round(r)+" × "+Math.round(r)+" = "+v+". Esse é o resultado exato.";return"√"+v+" ≈ "+Number(r.toFixed(4))+". Para estimar: "+lo+"² = "+lo**2+" e "+(lo+1)+"² = "+(lo+1)**2+". Portanto, a raiz está entre "+lo+" e "+(lo+1)+". A raiz quadrada é o número não negativo que, multiplicado por si mesmo, resulta no valor inicial."}return"Nos números reais, não existe raiz quadrada de um número negativo. Podemos estudar números complexos se esse for seu objetivo."}
+
  const arithmetic=n.match(/(?:quanto e|calcule|resolva)?\s*(-?\d+(?:[.,]\d+)?)\s*([+*/x×-])\s*(-?\d+(?:[.,]\d+)?)/);
  if(arithmetic){const a=Number(arithmetic[1].replace(",",".")),b=Number(arithmetic[3].replace(",",".")),op=arithmetic[2];let r;if(op==="+")r=a+b;else if(op==="-")r=a-b;else if(op==="/"||op==="÷"){if(b===0)return"Não é possível dividir por zero.";r=a/b}else r=a*b;return a+" "+op+" "+b+" = "+Number(r.toFixed(8))+". Confira a operação e os sinais antes de registrar o resultado."}
  const content=findContent(input);
@@ -2237,6 +2239,27 @@ function reply(input){
  if(c){if(n.includes("exemplo"))return"Exemplo: "+c.example;if(n.includes("como")||n.includes("funciona"))return"Como funciona: "+c.how;if(n.includes("aplica")||n.includes("serve"))return"Aplicação: "+c.apply;if(n.includes("resum")||n.includes("sintese"))return"Resumo:\n1) "+c.concept+"\n2) "+c.how+"\n3) "+c.apply;return c.concept+"\n\n"+c.how+"\n\nExemplo: "+c.example+"\n\nAgora explique o tema em duas frases com suas palavras."}
  return"Posso ajudar com explicações locais sobre frações, raiz quadrada, potenciação, porcentagem, geometria básica, números decimais, fotossíntese, células, ciclo da água, Sistema Solar, gramática e Revolução Industrial. Diga o tema e, se possível, a série escolar. Para assuntos fora da biblioteca revisada, prefiro pedir mais contexto a inventar uma resposta. A versão local não consulta a internet nem substitui uma IA conectada.";
 }
+
+function runLocalTutorQA(){
+ const previous=session;session=null;
+ const tests=[
+  ["Explicação de raiz quadrada",()=>reply("Explique raiz quadrada").includes("√25")],
+  ["Cálculo de raiz exata",()=>reply("Calcule raiz quadrada de 81").includes("9")],
+  ["Cálculo de raiz aproximada",()=>reply("Calcule raiz quadrada de 20").includes("4.4721")],
+  ["Cálculo percentual",()=>reply("Quanto é 20% de 150?").includes("30")],
+  ["Operação aritmética",()=>reply("Quanto é 12 × 8?").includes("96")],
+  ["Explicação de frações",()=>reply("Explique frações").includes("numerador")],
+  ["Tema desconhecido sem invenção",()=>reply("Explique um tema não cadastrado").includes("não consulta a internet")]
+ ];
+ const out=[];let passed=0;
+ for(const [name,fn] of tests){let ok=false;try{ok=!!fn()}catch(e){ok=false}if(ok)passed++;out.push((ok?"✓ ":"✗ ")+name)}
+ session=previous;
+ const box=$("#tutorQaResults");
+ if(box){box.textContent=passed+"/"+tests.length+" testes aprovados. "+out.join(" | ");box.style.background=passed===tests.length?"#e8f6ee":"#fff4e5";box.style.color="#17324d";box.style.padding="12px";box.style.borderRadius="12px"}
+ return {passed,total:tests.length,details:out};
+}
+$("#runTutorQA").onclick=runLocalTutorQA;
+
 $("#sendChat").onclick=()=>{let i=$("#chatInput"),t=i.value.trim();if(!t)return;addUser(t);i.value="";setTimeout(()=>addBot(reply(t)),100)};
 $("#chatInput").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#sendChat").click()}};
 $("#speakLast").onclick=()=>{if(!("speechSynthesis" in window)){toast("Leitura em voz não suportada neste navegador.");return}if(!lastBot){toast("Ainda não há resposta para ler.");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(lastBot);u.lang="pt-BR";speechSynthesis.speak(u)};
