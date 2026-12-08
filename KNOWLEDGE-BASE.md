@@ -1,10 +1,10 @@
-# Biblioteca de Conhecimento Local — AVIA ProfessorZão
+# Biblioteca de Conhecimento Local — AVIA ProfessorZão 2ª geração
 
 ## Visão geral
 
-A biblioteca é carregada pelo arquivo `knowledge-base.js` e funciona sem chamadas de rede. A interface de consulta está na seção **Biblioteca** do portal.
+A biblioteca de segunda geração reúne 104 conteúdos em 13 áreas do conhecimento, distribuídos por 13 etapas/níveis sugeridos. É carregada pelo arquivo `knowledge-base.js` e funciona sem chamadas de rede. A interface de consulta está na seção **Biblioteca** do portal.
 
-- `knowledge-base.js`: acervo didático estruturado, metadados e referências.
+- `knowledge-base.js`: acervo didático estruturado, metadados e referências (104 registros nesta geração).
 - `index.html`: busca, filtros responsivos, abertura de sessões e integração com o tutor.
 - A biblioteca é independente do motor de conversa: novos conteúdos podem ser adicionados sem reescrever a interface.
 
@@ -63,3 +63,17 @@ As matrizes do SAEB são referências de avaliação e não equivalem ao curríc
 ## Testes automatizados disponíveis no portal
 
 A seção QA verifica quantidade mínima de conteúdos, preenchimento de campos didáticos, presença de exercícios e referências, além de testes do motor de respostas. Esses testes estruturais não substituem revisão pedagógica humana ou validação independente de todos os fatos.
+
+## Inteligência local — segunda geração
+
+A recuperação local usa pontuação de relevância sobre título, identificador, sinônimos, área, etapa, explicação e termos-chave. A pontuação prioriza correspondência exata e título, depois sinônimos e cobertura de palavras. A recuperação não é um modelo generativo e não deve ser apresentada como compreensão humana.
+
+O tutor oferece modos de explicação, exemplo, etapas, prática, resumo, aplicação e referência quando o pedido é claro. Se o assunto não tiver correspondência suficiente, a resposta deve declarar o limite da base em vez de inventar fatos.
+
+Os cartões da biblioteca permitem expandir explicação, etapas, exemplo, exercício, resposta esperada e referência antes de abrir uma sessão.
+
+## Cobertura da segunda geração
+
+A expansão adiciona matemática, língua portuguesa, língua inglesa, biologia, física, química, história, geografia, filosofia, sociologia, computação, educação midiática e metodologia de aprendizagem. A indicação de etapa é uma sugestão pedagógica, não uma equivalência oficial de série ou habilidade curricular.
+
+A qualidade dos registros é desigual por natureza: conteúdos introdutórios podem ser mais concisos que unidades completas de livro didático. A biblioteca precisa de revisão editorial contínua, especialmente em tópicos científicos, históricos e de computação que dependem de atualização.
