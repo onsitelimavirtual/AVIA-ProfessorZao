@@ -162,7 +162,7 @@ input:focus,select:focus,textarea:focus{border-color:#5790d2;box-shadow:0 0 0 3p
 @media(max-width:650px){.lab-grid,.lab-board,.badge-wall{grid-template-columns:1fr}}
 
 
-/* 6.1: contraste reforçado para títulos em cartões e previews */
+/* 6.3: contraste reforçado para títulos em cartões e previews */
 .hero h2,.lab-hero h2,.support-hero h2{
   color:#ffffff!important;
   text-shadow:0 2px 8px rgba(0,20,55,.45);
@@ -201,13 +201,13 @@ input:focus,select:focus,textarea:focus{border-color:#5790d2;box-shadow:0 0 0 3p
 @media(max-width:900px){.brain-grid,.creative-grid,.efficiency-row{grid-template-columns:1fr}.plan-action{grid-template-columns:38px 1fr}}
 
 
-/* Navegação 6.1 corrigida: abre e posiciona diretamente na função selecionada */
+/* Navegação 6.3 corrigida: abre e posiciona diretamente na função selecionada */
 .view{scroll-margin-top:10px}
 .view:focus{outline:none}
 
 
 /* =========================================================
-   AVIA 6.1 — MODO CRIANÇA (7–10 ANOS)
+   AVIA 6.3 — MODO CRIANÇA (7–10 ANOS)
    ========================================================= */
 .child-mode{
   --child-bg:#f8fbff;
@@ -541,7 +541,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 
   <div class="grid cols-2" style="margin-top:16px">
     <div class="card">
-      <div class="kicker">Motor 6.1</div>
+      <div class="kicker">Motor 6.3</div>
       <h3>Próximo melhor passo</h3>
       <p id="homeSmartAction">Crie uma sessão para o AVIA analisar o contexto de estudo.</p>
       <div class="actions"><button class="btn primary" data-view-shortcut="autonomia">Abrir Central Autônoma</button></div>
@@ -549,7 +549,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
     <div class="card">
       <div class="kicker">Eficiência</div>
       <h3>Menos cliques, mais aprendizagem</h3>
-      <p>O AVIA 6.1 pode montar uma sequência curta de estudo conforme tempo, domínio e revisões pendentes.</p>
+      <p>O AVIA 6.3 pode montar uma sequência curta de estudo conforme tempo, domínio e revisões pendentes.</p>
       <div class="actions"><button class="btn soft" id="quick10">Sprint de 10 min</button><button class="btn soft" id="quick20">Plano de 20 min</button></div>
     </div>
   </div>
@@ -598,7 +598,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 <section id="autonomia" class="view">
   <div class="card autonomy-hero">
     <div class="kicker" style="color:#9df5ff">Inteligência adaptativa local</div>
-    <h2>Central Autônoma AVIA 6.1</h2>
+    <h2>Central Autônoma AVIA 6.3</h2>
     <p>Um orquestrador transparente que interpreta progresso, erros, revisões e tempo disponível para sugerir o próximo movimento — sem fingir que possui conhecimento ou integrações que não estão presentes.</p>
   </div>
 
@@ -1364,7 +1364,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 </section>
 
 <section id="qa" class="view">
-  <div class="topbar"><div><div class="kicker">Qualidade e confiança</div><h2>QA 6.2</h2><p>Checagens explícitas de produto, conteúdo e segurança.</p></div></div>
+  <div class="topbar"><div><div class="kicker">Qualidade e confiança</div><h2>QA 6.3</h2><p>Checagens explícitas de produto, conteúdo e segurança.</p></div></div>
   <div class="card" style="margin-top:16px"><h3>Autoteste do ProfessorZão local</h3><p>Motor local determinístico com biblioteca pedagógica revisada e cálculos básicos. Funciona sem internet; não é um modelo generativo e não deve inventar fatos fora da base.</p><button class="btn primary" type="button" id="runTutorQA">Executar QA do tutor</button><div id="tutorQaResults" class="notice" style="margin-top:12px" aria-live="polite">Aguardando execução dos testes.</div></div>
   <div class="card">
     <div class="qa-row"><span>Identidade visual e logomarca integradas</span><span class="ok">OK</span></div>
@@ -2489,15 +2489,15 @@ $("#quick10").onclick=()=>{if(!session){toast("Crie uma sessão primeiro.");retu
 $("#quick20").onclick=()=>{if(!session){toast("Crie uma sessão primeiro.");return}go("autonomia");renderEfficiency(20);buildSmartPlan(20)};
 
 
-// Modo Criança controlado por applyUserMode na 6.2
-// Modo Completo controlado por applyUserMode na 6.2
+// Modo Criança controlado por applyUserMode na 6.3
+// Modo Completo controlado por applyUserMode na 6.3
 $("#childWhatNow").onclick=childNextStep;
 $("#childStartNow").onclick=childNextStep;
 $("#childReadWelcome").onclick=()=>speakChild("Olá! Vamos aprender juntos? Você não precisa escolher tudo sozinho. Eu posso mostrar o próximo passo para você.");
 $$("[data-child-go]").forEach(b=>b.onclick=()=>go(b.dataset.childGo));
 
 
-// AVIA 6.2 — perfis, retomada, ajuda e responsável
+// AVIA 6.3 — perfis, retomada, ajuda e responsável
 $("#modeStandard").onclick=()=>applyUserMode("standard");
 $("#modeJunior").onclick=()=>applyUserMode("junior");
 $("#modeChild").onclick=()=>applyUserMode("child");
