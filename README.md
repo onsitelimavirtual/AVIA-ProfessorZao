@@ -11,7 +11,8 @@ Assistente Virtual Inteligente de Aprendizagem — biblioteca pedagógica de 4ª
 - Motor pedagógico de 5ª geração: `pedagogical-intelligence-v5.js`
 - Motor pedagógico de 6ª geração: `pedagogical-intelligence-v6.js`
 - Motor pedagógico de 7ª geração: `pedagogical-intelligence-v7.js`
-- Aceite contratual: `contract-acceptance-v1.js` e `supabase-legal-acceptance-v1.sql`\n- PWA: manifest.webmanifest e sw.js
+- Aceite contratual: `contract-acceptance-v1.js` e `supabase-legal-acceptance-v1.sql`
+- PWA: manifest.webmanifest e sw.js
 
 ## Supabase — Lima Redator
 - Projeto: xacuawtdrdqjoyxmkykg
