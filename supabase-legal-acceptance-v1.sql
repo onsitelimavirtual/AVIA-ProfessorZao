@@ -5,13 +5,13 @@ create table if not exists public.avia_legal_acceptances (
   user_id uuid not null references auth.users(id) on delete cascade,
   terms_version text not null,
   privacy_version text not null,
-  accepted_at timestamptz not null default now(),
+  accepted_at timestamptz not null default now(),\n  terms_accepted boolean not null default false,\n  privacy_acknowledged boolean not null default false,
   acceptance_method text not null default 'web_clickwrap',
   adult_or_guardian_declaration boolean not null default false,
   constraint avia_legal_acceptances_versions_nonempty check (
     length(trim(terms_version)) > 0 and length(trim(privacy_version)) > 0
   ),
-  constraint avia_legal_acceptances_guardian_true check (
+  constraint avia_legal_acceptances_explicit_flags check (terms_accepted = true and privacy_acknowledged = true),\n  constraint avia_legal_acceptances_guardian_true check (
     adult_or_guardian_declaration = true
   ),
   constraint avia_legal_acceptances_unique_version unique (user_id, terms_version, privacy_version)
