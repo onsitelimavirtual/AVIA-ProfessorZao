@@ -7,7 +7,9 @@ Assistente Virtual Inteligente de Aprendizagem — biblioteca pedagógica de 4ª
 - Branch: portfoliolimavirtual
 - Entrada: index.html
 - Biblioteca: knowledge-base.js
-- Inteligência e sincronização: adaptive-learning-v6.3.js
+- Inteligência adaptativa e sincronização: `adaptive-learning-v6.3.js`
+- Motor pedagógico de 5ª geração: `pedagogical-intelligence-v5.js`
+- Motor pedagógico de 6ª geração: `pedagogical-intelligence-v6.js`
 - PWA: manifest.webmanifest e sw.js
 
 ## Supabase — Lima Redator
@@ -31,4 +33,12 @@ Assistente Virtual Inteligente de Aprendizagem — biblioteca pedagógica de 4ª
 - `MATRIZ-DE-PRONTIDAO-COMERCIAL-E-LGPD.md` — pendências técnicas, operacionais, jurídicas e premissas de valuation.
 
 **Atenção:** documentos são minutas de trabalho. A publicação comercial depende de completar identificação empresarial, mapear fornecedores reais, implantar aceite e controles de privacidade, testar segurança e obter revisão jurídica.
-\n## Inteligência pedagógica de 6ª geração\n- Diagnóstico diferencial heurístico: resposta insuficiente, possível lacuna conceitual/interpretação, possível erro procedimental, compreensão parcial, resultado sem justificativa e evidência consistente.\n- Seleção de estratégia: explicação em etapas, modelagem guiada, exemplo resolvido, contraste, explicitação do raciocínio e prática de transferência.\n- Verificação de transferência e histórico local por conta.\n- Exportação JSON da evolução pedagógica.\n- Limitação: regras lexicais e comparação numérica locais; não é LLM, não entende todos os sinônimos e não determina com certeza a causa do erro. Resultados não são notas, diagnósticos clínicos ou avaliação psicométrica.\n- Os dados da geração 6 são locais e isolados por identificador de conta no navegador; ainda não há sincronização Supabase própria para esse novo motor.\n- QA pendente: execução em navegador real, acessibilidade, dispositivos móveis, troca de contas, offline, validação curricular por educadores e testes com amostras representativas.\n
+
+## Inteligência pedagógica de 6ª geração
+- Diagnóstico diferencial heurístico: resposta insuficiente, possível lacuna conceitual/interpretação, possível erro procedimental, compreensão parcial, resultado sem justificativa e evidência consistente.
+- Seleção de estratégia: explicação em etapas, modelagem guiada, exemplo resolvido, contraste, explicitação do raciocínio e prática de transferência.
+- Verificação de transferência e histórico local por conta.
+- Exportação JSON da evolução pedagógica.
+- Limitação: regras lexicais e comparação numérica locais; não é LLM, não entende todos os sinônimos e não determina com certeza a causa do erro. Resultados não são notas, diagnósticos clínicos ou avaliação psicométrica.
+- Os dados da geração 6 são locais e isolados por identificador de conta no navegador; ainda não há sincronização Supabase própria para esse novo motor.
+- QA pendente: execução em navegador real, acessibilidade, dispositivos móveis, troca de contas, offline, validação curricular por educadores e testes com amostras representativas.
