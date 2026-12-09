@@ -1,4 +1,4 @@
-# Termos de Uso — AVIA ProfessorZão 6.5
+# Termos de Uso — AVIA ProfessorZão 7.0
 
 **Versão 1.0 — minuta comercial | Data pretendida: 08/12/2026**
 
@@ -6,7 +6,7 @@
 Lima Virtual, projeto de titularidade de Nailson Rodrigues de Lima. Antes de iniciar vendas, preencher razão social/nome empresarial, CPF/CNPJ aplicável, endereço físico, canal de atendimento e dados do responsável contratual. Contato provisório: onsite.limavirtual@gmail.com.
 
 ## 1. Objeto e aceite
-Estes Termos regulam o uso do AVIA ProfessorZão, plataforma de apoio à aprendizagem com biblioteca, atividades, trilhas, avaliação formativa, recursos adaptativos, armazenamento local e, quando habilitado, autenticação e sincronização em nuvem. Disponibilizar os Termos antes da contratação, exigir aceite expresso e conservar evidência de versão, data/hora e conta.
+Estes Termos regulam o uso do AVIA ProfessorZão, plataforma de apoio à aprendizagem com biblioteca, atividades, trilhas, avaliação formativa, recursos adaptativos, armazenamento local e, quando habilitado, autenticação e sincronização em nuvem. Disponibilizar os Termos antes da utilização/contratação, exigir aceite expresso e conservar evidência de versão, data/hora do servidor e conta autenticada. O aceite técnico é registrado em `public.avia_legal_acceptances`; a ciência da Política de Privacidade é registrada em campo separado do aceite dos Termos. O fluxo não substitui consentimento específico de responsável quando este for a base legal aplicável.
 
 ## 2. Público-alvo e menores
 A plataforma pode ser usada por crianças e adolescentes. Contratação, pagamento e gestão da conta devem ser realizados por adulto responsável ou instituição autorizada. Tratamento de dados de crianças deve observar o melhor interesse e consentimento específico e destacado de ao menos um responsável quando essa for a base legal aplicável. Não coletar dados excessivos nem usar resultados para rotular, diagnosticar ou tomar decisões escolares de alto impacto sem revisão humana.
