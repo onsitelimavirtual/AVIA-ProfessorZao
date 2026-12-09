@@ -1,6 +1,6 @@
-# AVIA ProfessorZão 6.6
+# AVIA ProfessorZão 7.0
 
-Assistente Virtual Inteligente de Aprendizagem — biblioteca pedagógica de 4ª geração ampliada, inteligência pedagógica de 6ª geração, avaliação assistida, mapas de conhecimento, trilhas individuais e sincronização por conta.
+Assistente Virtual Inteligente de Aprendizagem — biblioteca pedagógica de 4ª geração ampliada, inteligência pedagógica de 7ª geração, avaliação assistida, mapas de conhecimento, trilhas individuais e sincronização por conta.
 
 ## Publicação
 - Repositório: onsitelimavirtual/AVIA-ProfessorZao
@@ -10,6 +10,7 @@ Assistente Virtual Inteligente de Aprendizagem — biblioteca pedagógica de 4ª
 - Inteligência adaptativa e sincronização: `adaptive-learning-v6.3.js`
 - Motor pedagógico de 5ª geração: `pedagogical-intelligence-v5.js`
 - Motor pedagógico de 6ª geração: `pedagogical-intelligence-v6.js`
+- Motor pedagógico de 7ª geração: `pedagogical-intelligence-v7.js`
 - PWA: manifest.webmanifest e sw.js
 
 ## Supabase — Lima Redator
@@ -42,3 +43,13 @@ Assistente Virtual Inteligente de Aprendizagem — biblioteca pedagógica de 4ª
 - Limitação: regras lexicais e comparação numérica locais; não é LLM, não entende todos os sinônimos e não determina com certeza a causa do erro. Resultados não são notas, diagnósticos clínicos ou avaliação psicométrica.
 - Os dados da geração 6 são locais e isolados por identificador de conta no navegador; ainda não há sincronização Supabase própria para esse novo motor.
 - QA pendente: execução em navegador real, acessibilidade, dispositivos móveis, troca de contas, offline, validação curricular por educadores e testes com amostras representativas.
+
+## Dossiês técnicos e comerciais — versão 7.0
+- `DOSSIÊ-TECNICO-ARQUITETURA-AVIA-7.md` — estrutura do repositório, arquitetura lógica, dados, segurança, evolução e plano de QA.
+- `DOSSIÊ-VALUATION-E-PROPOSTA-COMERCIAL-AVIA-7.md` — composição do ativo, métodos de valuation, premissas, proposta comercial e diligência.
+
+### Geração 7
+- Perfil local de domínio por conteúdo, priorização explicável, revisão espaçada, modos de estudo, relações sugeridas por similaridade textual e desafio de transferência.
+- O grafo de pré-requisitos é heurístico, não uma matriz curricular validada. As pontuações são indicativas, não notas nem probabilidade de aprendizagem.
+- O perfil da geração 7 ainda não está integrado à sincronização Supabase; é armazenado localmente por identificador de conta disponível no navegador.
+- QA real de navegador, isolamento multiusuário, acessibilidade, validação curricular e testes de produção continuam pendentes.
