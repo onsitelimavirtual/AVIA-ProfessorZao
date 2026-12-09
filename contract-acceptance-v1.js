@@ -30,6 +30,24 @@
   if(!terms||!privacy)$('#aviaContractStatus').textContent='Não foi possível carregar os documentos legais locais. Atualize a página antes de aceitar.';
   ['#aviaAcceptTerms','#aviaAcknowledgePrivacy','#aviaAdultGuardian'].forEach(sel=>$(sel).addEventListener('change',updateButton));
   $('#aviaContractSubmit').addEventListener('click',submit);
+  const googleButton=$('#aviaContractGoogle');
+  googleButton.addEventListener('click',async()=>{
+   if(googleButton.disabled)return;
+   googleButton.disabled=true;
+   $('#aviaContractStatus').textContent='Conectando ao Google…';
+   try{
+    if(!client){
+     await loadSdk();
+     client=window.AVIA_SUPABASE_CLIENT||window.supabase.createClient(PROJECT_URL,PUBLIC_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+     window.AVIA_SUPABASE_CLIENT=client;
+    }
+    const r=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://onsitelimavirtual.github.io/AVIA-ProfessorZao/'}});
+    if(r.error)throw r.error;
+   }catch(e){
+    $('#aviaContractStatus').textContent='Não foi possível iniciar o login Google: '+(e.message||'erro desconhecido');
+    googleButton.disabled=false;
+   }
+  });
  }
  function updateButton(){
   const ok=$('#aviaAcceptTerms')?.checked&&$('#aviaAcknowledgePrivacy')?.checked&&$('#aviaAdultGuardian')?.checked&&!!user&&!accepted&&!busy;
