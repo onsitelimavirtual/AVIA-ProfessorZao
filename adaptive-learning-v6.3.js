@@ -14,7 +14,7 @@ let storageKey=KEY,activeUserId=null;
 const load=(key=storageKey)=>{try{let v=localStorage.getItem(key);if(!v&&key===KEY)for(const k of LEGACY){v=localStorage.getItem(k);if(v)break}return JSON.parse(v||'{}')}catch(e){return {}}};
 let state=load(KEY);state.records=state.records&&typeof state.records==='object'?state.records:{};
 const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(state));return true}catch(e){return false}};
-function setUser(userId){const id=userId||null;if(activeUserId===id)return;suppressSync=true;save();activeUserId=id;storageKey=id?KEY+'_user_'+id:KEY;state=load(storageKey);state.records=state.records&&typeof state.records==='object'?state.records:{};save();if(window.AVIA_PROGRESS_BRIDGE&&window.AVIA_PROGRESS_BRIDGE.setAccount)window.AVIA_PROGRESS_BRIDGE.setAccount(id);suppressSync=false;window.dispatchEvent(new CustomEvent('avia:account-changed',{detail:{userId:id}}));}
+function setUser(userId){const id=userId||null;if(activeUserId===id)return;suppressSync=true;save();activeUserId=id;window.AVIA_ACCOUNT_ID=id||'guest';storageKey=id?KEY+'_user_'+id:KEY;state=load(storageKey);state.records=state.records&&typeof state.records==='object'?state.records:{};save();if(window.AVIA_PROGRESS_BRIDGE&&window.AVIA_PROGRESS_BRIDGE.setAccount)window.AVIA_PROGRESS_BRIDGE.setAccount(id);suppressSync=false;window.dispatchEvent(new CustomEvent('avia:account-changed',{detail:{userId:id}}));}
 let client=null,currentUser=null,syncBusy=false,suppressSync=false,syncTimer=null;
 const statusText=t=>{const n=$('#v63Status');if(n)n.textContent=t};
 function assess(answer,lesson){
