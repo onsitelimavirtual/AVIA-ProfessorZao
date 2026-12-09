@@ -172,3 +172,28 @@ Branch de trabalho inspecionada: `portfoliolimavirtual`. Confirmar branch padrã
 - `TERMOS-DE-USO-COMERCIAL.md`
 - `POLITICA-DE-PRIVACIDADE.md`
 - `MATRIZ-DE-PRONTIDAO-COMERCIAL-E-LGPD.md`
+
+
+## 11. Aceite contratual versionado — implementação v1.0
+
+O fluxo clickwrap é carregado por `contract-acceptance-v1.js` e utiliza a tabela `public.avia_legal_acceptances`, criada pela migração `supabase-legal-acceptance-v1.sql`.
+
+O fluxo exige:
+- autenticação Supabase antes de registrar o aceite;
+- checkbox explícito de aceite dos Termos de Uso;
+- checkbox separado de ciência da Política de Privacidade;
+- declaração de maioridade ou representação legal/autorizada para estudante menor;
+- gravação das versões dos dois documentos, instante gerado pelo banco, identificador da conta, método e três declarações booleanas;
+- bloqueio visual do acesso até que a versão vigente esteja aceita;
+- novo aceite quando qualquer uma das versões documentais mudar.
+
+### Segurança do registro
+- RLS habilitada;
+- SELECT e INSERT limitados à própria conta por `auth.uid()`;
+- sem privilégios UPDATE ou DELETE para `authenticated`;
+- sem acesso de leitura para `anon`;
+- não são coletados IP ou user-agent pelo registro de aceite.
+
+### Limites e testes pendentes
+A declaração de maioridade/responsabilidade é autodeclarada; não verifica identidade, idade, poder familiar ou representação. Não substitui um fluxo de consentimento específico de responsável quando essa for a base legal aplicável ao tratamento de dados de crianças. O aceite foi aplicado no banco e a estrutura/políticas/grants foram consultados, mas o fluxo ainda requer teste E2E no navegador com contas de teste, login Google, troca de contas, nova versão dos documentos, falha de rede e verificação de bloqueio. A revisão jurídica brasileira continua necessária antes da comercialização.
+
