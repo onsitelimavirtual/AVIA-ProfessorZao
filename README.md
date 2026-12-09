@@ -11,7 +11,7 @@ Assistente Virtual Inteligente de Aprendizagem — biblioteca pedagógica de 4ª
 - Motor pedagógico de 5ª geração: `pedagogical-intelligence-v5.js`
 - Motor pedagógico de 6ª geração: `pedagogical-intelligence-v6.js`
 - Motor pedagógico de 7ª geração: `pedagogical-intelligence-v7.js`
-- PWA: manifest.webmanifest e sw.js
+- Aceite contratual: `contract-acceptance-v1.js` e `supabase-legal-acceptance-v1.sql`\n- PWA: manifest.webmanifest e sw.js
 
 ## Supabase — Lima Redator
 - Projeto: xacuawtdrdqjoyxmkykg
@@ -33,7 +33,7 @@ Assistente Virtual Inteligente de Aprendizagem — biblioteca pedagógica de 4ª
 - `POLITICA-DE-PRIVACIDADE.md` — transparência sobre conta, progresso local/nuvem, menores, operadores e direitos.
 - `MATRIZ-DE-PRONTIDAO-COMERCIAL-E-LGPD.md` — pendências técnicas, operacionais, jurídicas e premissas de valuation.
 
-**Atenção:** documentos são minutas de trabalho. A publicação comercial depende de completar identificação empresarial, mapear fornecedores reais, implantar aceite e controles de privacidade, testar segurança e obter revisão jurídica.
+**Atenção:** documentos são minutas de trabalho. O fluxo de aceite versionado foi implementado e a tabela/RLS foi aplicada no Supabase Lima Redator. A publicação comercial ainda depende de completar identificação empresarial, mapear fornecedores reais, validar fluxo de menores, testar segurança e obter revisão jurídica.
 
 ## Inteligência pedagógica de 6ª geração
 - Diagnóstico diferencial heurístico: resposta insuficiente, possível lacuna conceitual/interpretação, possível erro procedimental, compreensão parcial, resultado sem justificativa e evidência consistente.
