@@ -41,7 +41,7 @@ function init(){
  const subjects=[...new Set(L().map(x=>x.subject))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
  const box=document.createElement('section');box.id='aviaAdaptiveV63';box.className='card';box.style.cssText='margin:20px 0;padding:clamp(16px,3vw,24px);border:1px solid #b9cfe5;border-radius:20px;background:#f8fbff';
  box.innerHTML='<div class="kicker">AVIA • 6.3 • INTELIGÊNCIA PEDAGÓGICA</div><h2>Biblioteca inteligente e trilha adaptativa</h2><p class="micro">Biblioteca estruturada, avaliação assistida com revisão humana, mapas de conhecimento e sincronização individual protegida por autenticação e RLS.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><button class="btn primary" id="v63Assess">Avaliar resposta</button><button class="btn soft" id="v63Map">Mapa de conhecimento</button><button class="btn soft" id="v63Path">Minha trilha</button><button class="btn soft" id="v63Account">Conta e sincronização</button></div><div id="v63Panel" aria-live="polite" style="padding:14px;border:1px solid #dce6f0;border-radius:14px;background:white"><h3>Aprendizagem orientada por evidências</h3><p>Escolha uma função para começar.</p></div><p id="v63Status" class="micro" role="status" aria-live="polite"></p>';
- (document.querySelector('main')||document.body).appendChild(box);
+ const host=document.querySelector('main')||document.body;host.insertBefore(box,host.firstChild);
  const panel=$('#v63Panel'),status=$('#v63Status');
  const rec=id=>state.records[id]||(state.records[id]={attempts:0,correct:0,streak:0,nextReview:0,lastSeen:0});
  const mastery=id=>{const r=state.records[id];return r&&r.attempts?Math.round(r.correct/r.attempts*100):0};
@@ -113,6 +113,7 @@ function init(){
   }catch(e){statusText('Não foi possível iniciar a conexão: '+e.message)}
  }
  $('#v63Assess').onclick=assessment;$('#v63Map').onclick=map;$('#v63Path').onclick=path;$('#v63Account').onclick=connect;
+ connect(); // Exibe conta/sincronização automaticamente no topo do ambiente.
  const stat=document.createElement('p');stat.className='micro';stat.textContent='Biblioteca carregada: '+L().length+' conteúdos em '+subjects.length+' disciplinas.';box.insertBefore(stat,status);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
