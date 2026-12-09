@@ -1,6 +1,6 @@
-# AVIA ProfessorZão 6.3
+# AVIA ProfessorZão 6.4
 
-Assistente Virtual Inteligente de Aprendizagem — biblioteca pedagógica ampliada, inteligência adaptativa, avaliação assistida, mapas de conhecimento, trilhas individuais e sincronização por conta.
+Assistente Virtual Inteligente de Aprendizagem — biblioteca pedagógica de 4ª geração ampliada, inteligência adaptativa, avaliação assistida, mapas de conhecimento, trilhas individuais e sincronização por conta.
 
 ## Publicação
 - Repositório: onsitelimavirtual/AVIA-ProfessorZao
