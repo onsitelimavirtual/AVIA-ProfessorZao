@@ -1,7 +1,7 @@
 /* AVIA ProfessorZão — cache exclusivo do PWA. */
-const VERSION='avia-professorzao-pwa-v6.4-20261208-b';
+const VERSION='avia-professorzao-pwa-v6.5-20261208-a';
 const ROOT=self.registration.scope;
-const shell=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./knowledge-base.js','./knowledge-base-v4.js','./local-intelligence-v6.4.js','./adaptive-learning-v6.3.js'].map(path=>new URL(path,ROOT).href);
+const shell=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./knowledge-base.js','./knowledge-base-v4.js','./local-intelligence-v6.4.js','./pedagogical-intelligence-v5.js','./adaptive-learning-v6.3.js'].map(path=>new URL(path,ROOT).href);
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(shell)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('avia-professorzao-pwa-')&&k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{
