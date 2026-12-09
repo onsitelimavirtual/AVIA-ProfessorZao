@@ -99,13 +99,13 @@ function init(){
   try{
    statusText('Conectando ao Supabase Lima Redator...');
    if(!await sdk())throw new Error('SDK Supabase indisponível');
-   if(!client){client=window.supabase.createClient(PROJECT_URL,PUBLIC_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}
+   if(!client){client=window.AVIA_SUPABASE_CLIENT||window.supabase.createClient(PROJECT_URL,PUBLIC_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.AVIA_SUPABASE_CLIENT=client}
    const s=await client.auth.getSession();if(s.error)throw s.error;
    currentUser=s.data.session&&s.data.session.user||null;if(currentUser)setUser(currentUser.id);else setUser(null);
    $('#v63AccountState').textContent=currentUser?'Sessão ativa: '+currentUser.email:'Nenhuma sessão ativa.';
    $('#v63Login').onclick=async()=>{try{const r=await client.auth.signInWithPassword({email:$('#v63Email').value.trim(),password:$('#v63Password').value});if(r.error)throw r.error;currentUser=r.data.user;setUser(currentUser.id);$('#v63AccountState').textContent='Sessão ativa: '+currentUser.email;await syncNow()}catch(e){statusText('Falha no login: '+e.message)}};
    $('#v63Signup').onclick=async()=>{try{const r=await client.auth.signUp({email:$('#v63Email').value.trim(),password:$('#v63Password').value});if(r.error)throw r.error;if(r.data.session){currentUser=r.data.user;setUser(currentUser.id);$('#v63AccountState').textContent='Conta criada e sessão iniciada.';await syncNow()}else statusText('Cadastro iniciado. Verifique o e-mail para confirmar a conta.')}catch(e){statusText('Falha no cadastro: '+e.message)}};
-   $('#v63Google').onclick=async()=>{try{const r=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(r.error)throw r.error}catch(e){statusText('Login Google não concluído: '+e.message)}};
+   $('#v63Google').onclick=async()=>{try{const r=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://onsitelimavirtual.github.io/AVIA-ProfessorZao/'}});if(r.error)throw r.error}catch(e){statusText('Login Google não concluído: '+e.message)}};
    $('#v63SyncNow').onclick=syncNow;
    $('#v63Logout').onclick=async()=>{const r=await client.auth.signOut();if(r.error){statusText('Falha ao sair: '+r.error.message);return}currentUser=null;setUser(null);$('#v63AccountState').textContent='Sessão encerrada.';statusText('Você saiu da conta.')};
    client.auth.onAuthStateChange((event,session)=>{currentUser=session&&session.user||null;setUser(currentUser&&currentUser.id||null);if(currentUser){$('#v63AccountState').textContent='Sessão ativa: '+currentUser.email;if(event==='SIGNED_IN')setTimeout(syncNow,0)}else if($('#v63AccountState'))$('#v63AccountState').textContent='Nenhuma sessão ativa.'});
