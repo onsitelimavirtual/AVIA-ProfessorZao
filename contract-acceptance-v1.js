@@ -49,7 +49,7 @@
   mount();
   try{
    await loadSdk();
-   client=window.supabase.createClient(PROJECT_URL,PUBLIC_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+   client=window.AVIA_SUPABASE_CLIENT||window.supabase.createClient(PROJECT_URL,PUBLIC_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.AVIA_SUPABASE_CLIENT=client;
    const session=await client.auth.getSession();if(session.error)throw session.error;
    user=session.data.session?.user||null;
    await refresh();
