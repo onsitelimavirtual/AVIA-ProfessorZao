@@ -26,8 +26,6 @@
   document.body.appendChild(gate);
   ['#aviaAcceptTerms','#aviaAcknowledgePrivacy','#aviaAdultGuardian'].forEach(sel=>$(sel).addEventListener('change',updateButton));
   $('#aviaContractSubmit').addEventListener('click',submit);
-  $('#aviaOpenTerms').addEventListener('click',e=>{e.preventDefault();gate.hidden=true;const t=$('#terms');if(t)t.scrollIntoView({behavior:'smooth'});setTimeout(()=>{gate.hidden=false},8000)});
-  $('#aviaOpenPrivacy').addEventListener('click',e=>{e.preventDefault();gate.hidden=true;const t=$('#privacy');if(t)t.scrollIntoView({behavior:'smooth'});setTimeout(()=>{gate.hidden=false},8000)});
  }
  function updateButton(){
   const ok=$('#aviaAcceptTerms')?.checked&&$('#aviaAcknowledgePrivacy')?.checked&&$('#aviaAdultGuardian')?.checked&&!!user&&!accepted&&!busy;
