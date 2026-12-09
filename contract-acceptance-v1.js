@@ -73,7 +73,7 @@
   if(!$('#aviaAcceptTerms').checked||!$('#aviaAcknowledgePrivacy').checked||!$('#aviaAdultGuardian').checked){show('Marque as três declarações após ler os documentos.');return}
   busy=true;updateButton();$('#aviaContractStatus').textContent='Registrando aceite…';
   try{
-   const row={user_id:user.id,terms_version:TERMS_VERSION,privacy_version:PRIVACY_VERSION,acceptance_method:'web_clickwrap',adult_or_guardian_declaration:true};
+   const row={user_id:user.id,terms_version:TERMS_VERSION,privacy_version:PRIVACY_VERSION,acceptance_method:'web_clickwrap',terms_accepted:true,privacy_acknowledged:true,adult_or_guardian_declaration:true};
    const r=await client.from(TABLE).insert(row).select('id,accepted_at').single();
    if(r.error&&r.error.code!=='23505')throw r.error;
    accepted=true;hide();
