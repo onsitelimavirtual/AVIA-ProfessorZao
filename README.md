@@ -23,3 +23,11 @@ Assistente Virtual Inteligente de Aprendizagem — biblioteca pedagógica de 4ª
 - Progresso local continua disponível offline; sincronização exige sessão autenticada e conexão.
 - Google OAuth depende de configuração do provedor e URLs autorizadas no Supabase.
 - O domínio publicado precisa corresponder ao escopo do manifest e aos redirect URLs de Auth.
+
+
+## Documentação comercial e governança
+- `TERMOS-DE-USO-COMERCIAL.md` — minuta comercial integrada também à área Governança do portal.
+- `POLITICA-DE-PRIVACIDADE.md` — transparência sobre conta, progresso local/nuvem, menores, operadores e direitos.
+- `MATRIZ-DE-PRONTIDAO-COMERCIAL-E-LGPD.md` — pendências técnicas, operacionais, jurídicas e premissas de valuation.
+
+**Atenção:** documentos são minutas de trabalho. A publicação comercial depende de completar identificação empresarial, mapear fornecedores reais, implantar aceite e controles de privacidade, testar segurança e obter revisão jurídica.
