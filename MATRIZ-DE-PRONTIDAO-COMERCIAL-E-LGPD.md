@@ -1,12 +1,12 @@
 # AVIA ProfessorZão 6.5 — Matriz de prontidão comercial
 
-**Status: preparação documental; não homologado juridicamente nem certificado.**
+**Status: implementação técnica inicial do aceite concluída; não homologado juridicamente nem certificado.**
 
 | Tema | Situação identificada | Evidência/ação necessária antes da venda |
 |---|---|---|
 | Identificação do fornecedor | Dados empresariais incompletos | Razão social, CNPJ/CPF aplicável, endereço, contato e responsável |
 | Termos e privacidade | Minutas integradas ao produto | Revisão por advogado brasileiro e aprovação do controlador |
-| Aceite contratual | Não comprovado registro versionado | Implementar aceite explícito, versão, timestamp, usuário e trilha auditável |
+| Aceite contratual | Fluxo clickwrap implementado; tabela `avia_legal_acceptances` aplicada com RLS e INSERT/SELECT por titular | Testar em navegador com contas reais; validar troca de versão, Google OAuth, bloqueio de acesso e exportação da evidência; revisão jurídica pendente |
 | Menores | Produto voltado também a crianças | Fluxo de responsável, melhor interesse, base legal, consentimento quando aplicável |
 | Supabase Auth | Integração existente | Revisar configurações Auth, MFA, proteção contra senhas vazadas e políticas de sessão |
 | RLS | Tabela de progresso possui RLS/policies conforme inspeção anterior | Auditar todas as tabelas, views, funções, buckets e políticas de produção |
