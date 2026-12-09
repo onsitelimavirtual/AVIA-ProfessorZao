@@ -1,4 +1,4 @@
-# Política de Privacidade — AVIA ProfessorZão 6.5
+# Política de Privacidade — AVIA ProfessorZão 7.0
 
 **Versão 1.0 — minuta comercial | Data pretendida: 08/12/2026**
 
@@ -30,16 +30,16 @@ O produto usa armazenamento local. Autenticação, hospedagem ou terceiros podem
 ## 7. Retenção e eliminação
 Reter apenas pelo tempo necessário às finalidades e obrigações legais. Estabelecer tabela de retenção por categoria, processo de exclusão, expiração de backups e exceções legais antes do lançamento. Após solicitação válida, eliminar ou anonimizar quando possível, respeitadas obrigações legais e defesa de direitos.
 
-## 8. Direitos
+## 8. Registro de aceite contratual\nO sistema registra, para a conta autenticada, as versões dos Termos e desta Política, a data/hora do banco de dados, o método de aceite e a declaração de maioridade ou representação legal. O registro é protegido por RLS para leitura e inserção pelo próprio titular. Não são coletados IP ou user-agent nesse registro. O aceite dos Termos e a ciência da Política são ações distintas; a declaração de responsável não substitui eventual consentimento específico exigido para tratamento de dados de crianças.\n\n## 9. Direitos
 O titular ou representante legal pode solicitar confirmação, acesso, correção, anonimização, bloqueio, eliminação, portabilidade conforme regulamentação, informação sobre compartilhamento, revogação de consentimento e revisão de decisões automatizadas quando aplicável. Canal: onsite.limavirtual@gmail.com. Verificar identidade proporcionalmente para evitar acesso indevido.
 
-## 9. Segurança e incidentes
+## 10. Segurança e incidentes
 Implantar controle de acesso por usuário, RLS revisada, menor privilégio, gestão de segredos, criptografia em trânsito, atualização de dependências, backups protegidos, logs e plano de resposta. RLS em uma tabela não equivale a auditoria integral. Incidentes com risco ou dano relevante devem ser avaliados e comunicados à ANPD e titulares conforme a regulamentação aplicável.
 
-## 10. Transferência internacional
+## 11. Transferência internacional
 Mapear países, fornecedores, destinatários e suboperadores e adotar mecanismo válido de transferência internacional quando aplicável. Informar o titular com transparência.
 
-## 11. Alterações
+## 12. Alterações
 Publicar histórico e versão vigente sempre que houver mudança material de dados, finalidade, fornecedor ou funcionalidade.
 
 > **Aviso:** minuta baseada no desenho técnico identificado; hospedagem, cookies, analytics, pagamentos, retenção e transferências precisam de confirmação no ambiente de produção. Não afirmar “certificação LGPD”.
